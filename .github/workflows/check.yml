@@ -18,6 +18,7 @@ jobs:
           # Never start from an empty memory because of a network fault.
           if git ls-remote --exit-code origin refs/heads/gh-pages; then git fetch -q --depth 1 origin gh-pages; git show FETCH_HEAD:state.json > site/state.json; git show FETCH_HEAD:deals.json > site/deals.json || rm -f site/deals.json; fi
           python3 tools/check.py site/state.json site/deals.json
+          python3 tools/review.py site/deals.json site/review.txt
           cp web/* site/ && touch site/.nojekyll
           cd site && git init -q -b gh-pages && git add -A
           git -c user.name=price-checker -c user.email=noreply@github.com commit -qm "Prices checked"
