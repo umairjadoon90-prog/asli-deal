@@ -74,9 +74,10 @@ def picks(items,known):
   seen=set();n={}
   for x in sorted(items,key=lambda x:-x['top']):
     if not x['top']: break
-    k=(x['h'],x['same'] or re.sub(r'[^a-z ]','',x['t'].lower())[:28].strip(),x['p']);g=(x['h'],x['who'],x['cat'],bool((x.get('about') or {}).get('open')));u=(x['who'],x['cat'])
-    if k in seen or n.get(g,0)>=((4 if g[3] else 12) if x['cat']=='shoes' else 10 if x['cat']=='watch' else 6) or n.get(u,0)>=(40 if x['cat'] in('shoes','watch') else 20): x['top']=0;continue
+    k=(x['h'],x['same'] or re.sub(r'[^a-z ]','',x['t'].lower())[:28].strip(),x['p']);g=(x['h'],x['who'],x['cat'],bool((x.get('about') or {}).get('open')));u=(x['who'],x['cat']);w=(x['who'],x['why'][0]) if x['cat']=='watch' else None      # no maker may fill the watches
+    if k in seen or w and n.get(w,0)>=8 or n.get(g,0)>=((4 if g[3] else 12) if x['cat']=='shoes' else 10 if x['cat']=='watch' else 6) or n.get(u,0)>=(40 if x['cat'] in('shoes','watch') else 20): x['top']=0;continue
     seen.add(k);n[g]=n.get(g,0)+1;n[u]=n.get(u,0)+1
+    if w: n[w]=n.get(w,0)+1
 
 WATCH_SHOPS=('timeporium.com','nizamwatch.com','shopows.pk','ecasiocentre.pk','watchclubpakistan.pk')
 FINE=R(r"orient|seiko|citizen|casio|edifice|g-?shock|pro ?trek|tissot|omega|longines|rado|hamilton|certina|bulova|movado|mido|oris|tag heuer|roamer|timex")      # watchmakers
