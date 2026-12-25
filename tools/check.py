@@ -17,6 +17,7 @@ BRANDS={'outfitters.com.pk':('Outfitters',''),'breakout.com.pk':('Breakout',''),
  'timeporium.com':('Timeporium',''),'nizamwatch.com':('Nizam Watch House',''),'shopows.pk':('OWS',''),'ecasiocentre.pk':('ECasio Centre',''),'watchclubpakistan.pk':('Watch Club Pakistan','')}
 HIDDEN={'www.exportleftovers.com':'leftover','swag-kicks.com':'used'}      # sellers without the usual brand premium
 CLEAR=re.compile(r'clearance|closing (down|sale)|final sale|last pieces?',re.I)
+NOTYET=re.compile(r'pre-?order|sold ?out|coming soon|out of stock|notify me',re.I)
 CLOSING=re.compile(r'(store|shop|business|brand|we are|we.re) (is |are )?(closing|shutting) (down|sale|forever)|closing[- ]down|going out of business|winding up|closure sale',re.I)
 FOREIGN=re.compile(r'\b(skechers?|nike|adidas|puma|new balance|reebok|jordan|asics|under armou?r|converse|vans|crocs|yeezy|gucci|balenciaga)\b',re.I)
 GENUINE=('swag-kicks.com','www.bata.com.pk','www.hushpuppies.com.pk')      # elsewhere a new pair of these for a few thousand rupees is a copy
@@ -120,6 +121,7 @@ def read(h,P,old):
     if not A: continue
     v=min(A,key=lambda v:float(v['price']));price=round(float(v['price']));was=round(float(v['compare_at_price'] or 0))
     if price<150 or not p['images']: continue
+    if NOTYET.search(p['title']+' '+str(p.get('vendor') or '')+' '+str(p.get('tags') or '')): continue
     if was<=price or price/was<.12: was=0          # beyond 88% off is a typing slip in the shop's list
     who,cat=sort_out(p,h)
     if cat=='skip' or cat=='wear' and re.search(r'charg|cable|strap|protector|\bcase\b',p['title'],re.I) or cat=='wear' and not quality.SMART.search(p['title']) and h not in shops.OWN_BRAND: continue      # no-name smart watches are scrap
@@ -261,7 +263,13 @@ def main():
       if err: status[h]=dict(ok=0,why=err);print('SKIPPED',h,err);continue
       state[h]=mem;items+=X;status[h]=dict(ok=1,n=len(X))
   if not items: sys.exit('no brand could be read')
-  habit=judge(items);quality.picks(items,shops.known);tell(items,state,status)
+  habit=judge(items);quality.picks(items,shops.known)
+  if not cache:
+    # PriceOye lists sold-out goods as if they were there, so every one we would show or compare with is opened first.
+    alts={x['alt']['k'] for x in items if x['alt']};C=[x for x in items if x['h']=='priceoye.pk' and (x['real']>=.08 or x['top'] or x['drop'] or x['k'] in alts)]
+    ok=shops.in_stock(C);print('PriceOye:',len(C),'opened,',len(C)-len(ok),'sold out or unclear')
+    items=[x for x in items if x['h']!='priceoye.pk' or x['k'] in ok];habit=judge(items);quality.picks(items,shops.known)
+  tell(items,state,status)
   keep=[]
   for h in status:
     X=sorted((x for x in items if x['h']==h and x['real']>=.08 or x['h']==h and (x['drop']>=.08 or x['top'] or x.get('f') in('used','lot') or x.get('comf') and (x['cheaper'] or 0)>=.6)),key=lambda x:(-x['top'],-x['score']));status[h].update(name=BRANDS[h][0],kept=min(len(X),MOST.get(h,PER_BRAND)))
@@ -274,12 +282,12 @@ def main():
   keep.sort(key=lambda x:-x['score'])
   hs=list(BRANDS)
   D=[dict(i=x['k'],b=hs.index(x['h']),t=x['t'][:90],u=x['u'],g=x['img'].split('?')[0],w=x['who'],c=x['cat'],p=x['p'],o=x['was'],n=x['usual'],r=round(x['real'],2),q=None if x['cheaper'] is None or x['alt'] else round(x['cheaper'],2),z=x['sz'][:14],a=x['all'],s=round(x['score']),**({'d':round(x['drop'],2)} if x['drop'] else {}),**({'T':x['top'],'W':x['why']} if x['top'] else {}),**({'v':1} if x['seen'] else {}),**({'f':x['f']} if x.get('f') else {}),**({'y':1} if x.get('comf') else {}),**({'e':x['cond']} if x.get('cond') else {}),**({'l':1} if x['low'] else {}),**({'k':[x['alt']['p'],hs.index(x['alt']['h']),x['shops'],x['alt'].get('url') or 'https://'+x['alt']['h']+'/products/'+x['alt']['u']]} if x['alt'] else {}),**({'L':x['url']} if x.get('url') else {}),**({'m':[x['stars'],x['reviews'],x.get('sold',''),int(bool(x.get('mall'))),x.get('seller','')]} if x.get('stars') else {}),**({'h2':round(x['habit'],2)} if x['who']=='tech' else {})) for x in keep]
-  # A shop that could not be read keeps its last good prices for two days, marked with their age.
+  # A shop that could not be read keeps its last good prices for half a day (longer, and things have sold out), marked with their age.
   if prev:
     ph=[b['host'] for b in prev['brands']]
     for b in prev['brands']:
       h=b['host'];at=b.get('asof',prev['at'])
-      if h in status and not status[h]['ok'] and b.get('ok') and time.time()-at<172800:
+      if h in status and not status[h]['ok'] and b.get('ok') and time.time()-at<43200:
         status[h]={**{k:v for k,v in b.items() if k!='host'},'asof':at,'why':status[h]['why']}
         for x in prev['deals']:
           if ph[x['b']]==h and not('k' in x and ph[x['k'][1]] not in hs):

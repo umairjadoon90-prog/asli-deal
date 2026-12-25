@@ -76,6 +76,18 @@ def priceoye_items(h,k):
     if not(u and t and pr and im) or re.search('out of stock|coming soon',b[:5000],re.I): continue
     name=html.unescape(re.sub('<[^>]+>','',t[1])).strip();st=re.search(r'"Rating Star"[^>]*><span class="h6">([\d.]+)</span><span class="p6 space">(\d+)',b)
     yield product('p'+u[1].split('.pk/')[1],name,u[1],im[1],pr[1].replace(',',''),was[1].replace(',','') if was else 0,k,**(dict(stars=float(st[1]),reviews=int(st[2])) if st else {}))
+def sold_out(h):
+  """A PriceOye item page says "availability":"out of stock"; its list pages do not. A page that says neither is not trusted."""
+  A=[re.sub(r'\W','',a).lower() for a in re.findall(r'"availability":"([^"/\\]+)"',h)]
+  return 'instock' not in A
+def in_stock(items,read=None):
+  """Opens the page of each item and returns the ids of those that can really be bought now."""
+  def one(x):
+    try: h=(read or page)(x['url'])
+    except Exception: return None
+    if not read: time.sleep(.6)
+    return None if sold_out(h) else x['k']
+  with ThreadPoolExecutor(3) as ex: return {k for k in ex.map(one,items) if k}
 def priceoye(cats=None,limit=9):
   out={}
   for s,(k,n) in (cats or PRICEOYE).items():
