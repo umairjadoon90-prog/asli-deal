@@ -19,7 +19,7 @@ BED=R(r"bed ?sheets?|bed ?ding|bed ?set|comforters?|quilts?|duvet|blankets?")
 def about(p):
   """What the shop's own text says about material and comfort."""
   t=re.sub('<[^>]+>|&nbsp;',' ',p.get('body_html') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else [])+' '+p['title'];g=GOODS.search(t)
-  return dict(open=bool(OPEN.search(p['title']+' '+(p.get('product_type') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else []))),leather=bool(g) and not re.search(r'faux|artificial leather|vegan leather|synthetic leather|pu leather',t,re.I),synth=bool(SYNTH.search(t)),sole=[n for r,n in SOLES if r.search(t)][:3],cloth=(CLOTH.search(p['title']+' '+t) or [''])[0].lower())
+  return dict(feat=[n for r,n in FEAT if r.search(t)][:3],open=bool(OPEN.search(p['title']+' '+(p.get('product_type') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else []))),leather=bool(g) and not re.search(r'faux|artificial leather|vegan leather|synthetic leather|pu leather',t,re.I),synth=bool(SYNTH.search(t)),sole=[n for r,n in SOLES if r.search(t)][:3],cloth=(CLOTH.search(p['title']+' '+t) or [''])[0].lower())
 
 def picks(items,known):
   """Sets x['top'] (0-100) and x['why'] on the few items worth buying."""
@@ -30,7 +30,11 @@ def picks(items,known):
   for x in items:
     x['top']=0;t=x['t'];q=x.get('about') or {};L=kind.get((x['who'],x['cat']),[]);cls=bisect.bisect_left(L,x['usual'])/len(L) if len(L)>=30 else .5
     many=len(x['sz'])>=(3 if x['all']>=4 else 1) or not x['all'];save=x['usual']-x['p'];why=[]
-    if x['cat']=='shoes':
+    if x['cat']=='watch':
+      r=watch_pick(x)
+      if not r: continue
+      m,why=r
+    elif x['cat']=='shoes':
       if x['who'] not in('men','women','kids') or NOSHOE.search(t): continue
       world=WORLD.search(t) or x['h']=='www.hushpuppies.com.pk'
       if x.get('f')=='used':
@@ -70,6 +74,48 @@ def picks(items,known):
   seen=set();n={}
   for x in sorted(items,key=lambda x:-x['top']):
     if not x['top']: break
-    k=(x['h'],re.sub(r'[^a-z ]','',x['t'].lower())[:28].strip(),x['p']);g=(x['h'],x['who'],x['cat'],bool((x.get('about') or {}).get('open')));u=(x['who'],x['cat'])
-    if k in seen or n.get(g,0)>=((4 if g[3] else 12) if x['cat']=='shoes' else 6) or n.get(u,0)>=(40 if x['cat']=='shoes' else 20): x['top']=0;continue
+    k=(x['h'],x['same'] or re.sub(r'[^a-z ]','',x['t'].lower())[:28].strip(),x['p']);g=(x['h'],x['who'],x['cat'],bool((x.get('about') or {}).get('open')));u=(x['who'],x['cat'])
+    if k in seen or n.get(g,0)>=((4 if g[3] else 12) if x['cat']=='shoes' else 10 if x['cat']=='watch' else 6) or n.get(u,0)>=(40 if x['cat'] in('shoes','watch') else 20): x['top']=0;continue
     seen.add(k);n[g]=n.get(g,0)+1;n[u]=n.get(u,0)+1
+
+WATCH_SHOPS=('timeporium.com','nizamwatch.com','shopows.pk','ecasiocentre.pk','watchclubpakistan.pk')
+FINE=R(r"orient|seiko|citizen|casio|edifice|g-?shock|pro ?trek|tissot|omega|longines|rado|hamilton|certina|bulova|movado|mido|oris|tag heuer|roamer|timex")      # watchmakers
+FASHION=R(r"fossil|skagen|emporio armani|armani|michael kors|festina|burberry|swatch|festina|maserati|guess|tommy hilfiger")                                 # good names, but you pay for the name
+SMART=R(r"amazfit|haylou|mibro|kieslect|huawei|honor|garmin|fitbit|samsung|galaxy|apple|xiaomi|redmi|mi|oneplus|nothing|cmf|realme|zepp|infinix|soundpeats|imilab")
+FEAT=[(R(p),n) for p,n in((r'swiss[- ]made','Swiss made'),(r'automatic(?! (?:calendar|date|led|light|day))|self[- ]winding','automatic'),(r'eco-?drive|tough solar|solar','runs on light'),(r'sapphire','sapphire glass'),(r'titanium','titanium'),(r'(?:100|200) ?m(?:eters?|etres?)?|(?:10|20) ?(?:bar|atm)','100 m water resistant'),(r'10[- ]year battery','10-year battery'))]
+def watch(p,h):
+  """(who, 'watch') for a wristwatch by a real maker, ('', 'skip') for scrap, copies and straps, None when it is no watch."""
+  t=p['title'];all_=h in WATCH_SHOPS;looks=re.search(r'\bwatch(es)?\b|chronograph|\bedifice\b|g-?shock',t+' '+(p.get('product_type') or ''),re.I)
+  if not all_ and not looks: return None
+  if re.search(r'smart|\b(?:mi|redmi|fitness|samsung) band\b|\bfit\b|\bgps\b|watch faces',t,re.I) and not re.search(r'hybrid',t,re.I): return ('','skip') if all_ else None
+  cost=min(float(v['price']) for v in p['variants'])
+  part=r'\b(strap|box|bracelet|battery|tool)\b'      # a watch may come 'with box and strap'; a strap alone is cheap
+  if re.search(part,t,re.I) and (not all_ or cost<10000): return ('','skip') if all_ or re.search('watch',t,re.I) else None
+  if re.search(r'\b(winder|necklace|earrings?|ring|pen|pencil|ballpoint|rollerball|clock|stopwatch|jewel\w*|wallet|perfume|charger|cable|stand|case for|toy|kids?|calculator|repair)\b',t+' '+(p.get('product_type') or ''),re.I): return ('','skip') if all_ or re.search('watch',t,re.I) else None
+  if re.search(r'\bmod(ded|ified|s)?\b|homage|replica|\bcopy\b|\bcustom|master quality',t,re.I): return '','skip'      # altered or imitation
+  own='casio ' if h=='ecasiocentre.pk' else '';m=FINE.search(own+t+' '+(p.get('vendor') or '')) or FASHION.search(t)
+  price=min(float(v['price']) for v in p['variants'])
+  if not m or price<(2500 if re.search('casio|edifice|shock',m[0],re.I) else 12000) or not all_ and h not in('telemart.pk','alfatah.pk'): return '','skip'
+  tags=' '.join(p['tags'] if isinstance(p.get('tags'),list) else []);s=t+' '+(p.get('product_type') or '')+' '+tags
+  w=re.search(r"\bwom[ae]n'?s?\b|\blad(y|ies)\b|women’s",t+' '+(p.get('product_type') or ''),re.I) or re.search(r"\b(LTP|LA|LQ|LRW|BGA|BGD|SHE|LW|MSG|BA)-?\d",t) or not re.search(r"\b(men|mens|gents|male)\b",s,re.I) and re.search(r'\b(women|ladies)\b',tags,re.I)
+  return ('women' if w else 'men'),'watch'
+PREOWNED=R(r'pre-?owned?|pre-?own|used|second ?hand')
+def reference(title,h):
+  """The maker's model number, written the same way for every shop."""
+  t=title.upper()
+  if PREOWNED.search(title): return      # never compared with new ones
+  if re.search(r'\bPAIR\b|\bCOUPLE|\bHIS\b.*\bHERS?\b|MTP.*LTP|LTP.*MTP',t): return      # two watches for one price
+  for c in sorted(re.findall(r'\b[A-Z0-9]+(?:[-./][A-Z0-9]+)*\b',t),key=len,reverse=True):
+    n=re.sub(r'[^A-Z0-9]','',c)
+    if len(n)<6 or not re.search(r'\d{3}',n) or not re.search('[A-Z]',n) and not re.search(r'\.',c): continue
+    if h=='alfatah.pk': n=re.sub(r'^CA(?=[A-Z]{2,3}[A-Z]?\d)','',n)
+    if re.search('-',c) and re.match(r'(?:CA)?[A-Z]{1,3}[A-Z]?\d',n): n=re.sub(r'(?:DF|DR|UDF|CR|EF)$','',n);n=re.sub(r'VU?$','',n)
+    return 'watch '+n
+def watch_pick(x):
+  m=FINE.search(x['t'])
+  if not m: return
+  near=x['alt'] is not None and x['real']>=.07;save=x['usual']-x['p']
+  if not near and x['real']<.1 or save<1500: return
+  if x['p']>(1500000 if re.search('omega',m[0],re.I) else 400000): return
+  f=(x.get('about') or {}).get('feat',[])
+  return min(100,round(62+80*min(.3,x['real'])+(10 if near else 0)+4*len(f)+(4 if re.search('orient|seiko|citizen|tissot|omega|longines|hamilton',m[0],re.I) else 0))),[m[0].title().replace('G-Shock','Casio G-Shock').replace('Edifice','Casio Edifice')+', a real watchmaker']+(['cheaper than the next dealer today'] if near else [])+(['pre-owned: see it in person first'] if PREOWNED.search(x['t']) else [])+f[:2]
