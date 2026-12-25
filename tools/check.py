@@ -12,9 +12,10 @@ BRANDS={'outfitters.com.pk':('Outfitters',''),'breakout.com.pk':('Breakout',''),
  'pk.ethnc.com':('Ethnic','women'),'www.limelight.pk':('Limelight','women'),'www.bata.com.pk':('Bata',''),'www.servis.pk':('Servis',''),'www.ndure.com':('Ndure',''),'stylo.pk':('Stylo','women'),'www.hushpuppies.com.pk':('Hush Puppies',''),
  'www.daraz.pk':('Daraz','tech'),'priceoye.pk':('PriceOye','tech'),**{h:(n,'tech') for h,n in shops.SHOPIFY.items()},
  'www.calza.com.pk':('Calza',''),'www.urbansole.com.pk':('Urbansole',''),'jangomall.com':('Jango Mall',''),'eminent.pk':('Eminent',''),'chasevalue.pk':('Chase Value',''),
- 'www.exportleftovers.com':('Export Leftovers',''),'swag-kicks.com':('Swag Kicks',''),'imports.pk':('Afridi Imports','lot'),'galaxiee.com':('Galaxiee','lot'),
+ 'www.exportleftovers.com':('Export Leftovers',''),'swag-kicks.com':('Swag Kicks',''),
+ 'idreesleather.com':('Idrees Leather','men'),'kordovanleather.com':('Kordovan','men'),'www.thejacketmaker.pk':('The Jacket Maker','men'),'www.houseofleather.pk':('House of Leather','men'),'hussainleathers.store':('Hussain Leathers','men'),'www.julke.pk':('Julke','women'),
  'timeporium.com':('Timeporium',''),'nizamwatch.com':('Nizam Watch House',''),'shopows.pk':('OWS',''),'ecasiocentre.pk':('ECasio Centre',''),'watchclubpakistan.pk':('Watch Club Pakistan','')}
-HIDDEN={'www.exportleftovers.com':'leftover','swag-kicks.com':'used','imports.pk':'lot'}      # sellers without the usual brand premium
+HIDDEN={'www.exportleftovers.com':'leftover','swag-kicks.com':'used'}      # sellers without the usual brand premium
 CLEAR=re.compile(r'clearance|closing (down|sale)|final sale|last pieces?',re.I)
 CLOSING=re.compile(r'(store|shop|business|brand|we are|we.re) (is |are )?(closing|shutting) (down|sale|forever)|closing[- ]down|going out of business|winding up|closure sale',re.I)
 FOREIGN=re.compile(r'\b(skechers?|nike|adidas|puma|new balance|reebok|jordan|asics|under armou?r|converse|vans|crocs|yeezy|gucci|balenciaga)\b',re.I)
@@ -81,7 +82,7 @@ CATS=[(k,W(v)) for k,v in [
  ('bottoms',r"trousers?|jeans?|denims?|pants?|shorts?|joggers?|chinos?|bottoms?|culottes?|tights?|leggings?|skirts?|cargo|shalwars?|pajamas?|pyjamas?"),
  ('tops',r"t-?shirts?|tees?|polos?|shirts?|tops?|blouses?|uppers?|knits?|woven|tank|tunics?|dress(es)?|jump ?suits?|western")]]
 def sort_out(p,h):
-  w=quality.watch(p,h)
+  w=quality.watch(p,h) or quality.leather(p,h)
   if w: return w
   if BRANDS[h][1]=='lot':
     k=shops.kind(p['title'],p['product_type'],False,[]);return ('tech',k) if k else ('home','home')
@@ -123,6 +124,7 @@ def read(h,P,old):
     who,cat=sort_out(p,h)
     if cat=='skip' or cat=='wear' and re.search(r'charg|cable|strap|protector|\bcase\b',p['title'],re.I) or cat=='wear' and not quality.SMART.search(p['title']) and h not in shops.OWN_BRAND: continue      # no-name smart watches are scrap
     X={}
+    if h=='www.julke.pk' and cat=='other' and p['product_type']=='Comfort': cat='shoes'
     if cat=='other' and h in('www.bata.com.pk','www.hushpuppies.com.pk','jangomall.com') and re.search(r'shoe|footwear|sneaker|skecher|go walk',(p['title']+p['product_type']+' '.join(p['tags'])).lower()): cat='shoes'
     if h=='swag-kicks.com':
       cat='shoes' if cat=='other' and re.search('footwear|sneaker|shoe',' '.join(p['tags']+[p['title']]).lower()) else cat
@@ -142,7 +144,7 @@ def read(h,P,old):
     at=next((i for i,o in enumerate(p['options']) if 'size' in o['name'].lower()),None)
     size=lambda V:list(dict.fromkeys(str(x[f'option{at+1}']) for x in V if x[f'option{at+1}']!='Default Title')) if at is not None else []
     cheap=[x for x in A if float(x['price'])==float(v['price'])]
-    items.append(dict(k=k,h=h,t=('Casio ' if h=='ecasiocentre.pk' and 'casio' not in p['title'].lower() else '')+re.sub(r'\s+',' ',html.unescape(p['title'])).strip(),u=p['handle'],img=p['images'][0]['src'],who=who,cat=cat,p=price,was=was,sz=size(cheap),all=len(size(V)),H=H,same=quality.reference(p['title'],h) if cat=='watch' else shops.same(p['title'],cat) if who=='tech' else None,**{q:p[q] for q in('url','stars','reviews','sold','mall','seller') if p.get(q)},**X))
+    items.append(dict(k=k,h=h,t=('Casio ' if h=='ecasiocentre.pk' and 'casio' not in p['title'].lower() else '')+re.sub(r'\s+',' ',html.unescape(p['title'])).strip()+(' '+p['product_type'].strip() if cat=='leather' and not quality.lkind(p['title']) else ''),u=p['handle'],img=p['images'][0]['src'],who=who,cat=cat,p=price,was=was,sz=size(cheap),all=len(size(V)),H=H,same=quality.reference(p['title'],h) if cat=='watch' else shops.same(p['title'],cat) if who=='tech' else None,**{q:p[q] for q in('url','stars','reviews','sold','mall','seller') if p.get(q)},**X))
     if X.get('one'): items[-1]['sz']=X['one']
     items[-1]['about']=quality.about(p) if 'body_html' in p else {}
   return items,mem
