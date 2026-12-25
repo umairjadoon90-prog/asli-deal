@@ -6,7 +6,7 @@ A shop's crossed-out price is not trusted. What an item "usually" costs is
  2. until then, an estimate: the crossed-out price less the discount that brand gives on almost everything."""
 import bisect,gzip,html,json,os,re,statistics,sys,threading,time,urllib.error,urllib.request
 from concurrent.futures import ThreadPoolExecutor
-import shops
+import quality,shops
 BRANDS={'outfitters.com.pk':('Outfitters',''),'breakout.com.pk':('Breakout',''),'engine.com.pk':('Engine',''),'www.gulahmedshop.com':('Gul Ahmed',''),'www.junaidjamshed.com':('J.',''),
  'www.almirah.com.pk':('Almirah',''),'www.alkaramstudio.com':('Alkaram','women'),'bonanzasatrangi.com':('Bonanza Satrangi',''),'nishatlinen.com':('Nishat Linen','women'),'beechtree.pk':('Beechtree','women'),
  'pk.ethnc.com':('Ethnic','women'),'www.limelight.pk':('Limelight','women'),'www.bata.com.pk':('Bata',''),'www.servis.pk':('Servis',''),'www.ndure.com':('Ndure',''),'stylo.pk':('Stylo','women'),'www.hushpuppies.com.pk':('Hush Puppies',''),
@@ -120,6 +120,7 @@ def read(h,P,old):
     who,cat=sort_out(p,h)
     if cat=='skip': continue
     X={}
+    if cat=='other' and h in('www.bata.com.pk','www.hushpuppies.com.pk','jangomall.com') and re.search(r'shoe|footwear|sneaker|skecher|go walk',(p['title']+p['product_type']+' '.join(p['tags'])).lower()): cat='shoes'
     if h=='swag-kicks.com':
       cat='shoes' if cat=='other' and re.search('footwear|sneaker|shoe',' '.join(p['tags']+[p['title']]).lower()) else cat
       m=re.search(r'\bsize (\d\d(?:\.5)?)',p['title'],re.I) or re.search(r'(?<!\S)(3[5-9]|4[0-8])(?!\S)',' '.join(p['tags']));X=dict(cond=condition(p),one=[m[1]] if m else [])
@@ -140,6 +141,7 @@ def read(h,P,old):
     cheap=[x for x in A if float(x['price'])==float(v['price'])]
     items.append(dict(k=k,h=h,t=re.sub(r'\s+',' ',html.unescape(p['title'])).strip(),u=p['handle'],img=p['images'][0]['src'],who=who,cat=cat,p=price,was=was,sz=size(cheap),all=len(size(V)),H=H,same=shops.same(p['title'],cat) if who=='tech' else None,**{q:p[q] for q in('url','stars','reviews','sold','mall','seller') if p.get(q)},**X))
     if X.get('one'): items[-1]['sz']=X['one']
+    items[-1]['about']=quality.about(p) if 'body_html' in p else {}
   return items,mem
 
 def judge(items):
@@ -203,14 +205,12 @@ def tell(items,state,status):
   topic=os.environ.get('NTFY_TOPIC');sent=state.setdefault('_sent',{});new='_told' not in state;state['_told']=1
   want=json.load(open('alerts.json'))
   def good(x):
-    if x['k'] in sent or x['cat'] in('socks','other','case') or x['p']>want['max_price'][x['who']]: return False
-    if x['who']=='tech' and not shops.known(x['t']) and x['h'] not in shops.OWN_BRAND: return False
-    if x['all']>=4 and len(x['sz'])<2: return False
-    return x['drop']>=.25 and x['real']>=.3 or x['score']>=(want['comfort_score'] if x.get('comf') else want['min_score'][x['who']])
+    if x['k'] in sent or not x['top'] or x['p']>want['max_price'][x['who']]: return False
+    return x['top']>=want['min_quality'][x['who']]
   hour=(time.gmtime().tm_hour+5)%24;days=state.setdefault('_day',{})
   for g,name in GROUPS.items():
     if g not in want['groups']: continue
-    best=sorted((x for x in items if x['who']==g and good(x)),key=lambda x:-(x['score']+60*x['drop']+(10 if x.get('comf') else 0)))
+    best=sorted((x for x in items if x['who']==g and good(x)),key=lambda x:-(x['top']+60*x['drop']+(6 if x['cat']=='shoes' else 0)))
     if new: sent.update({x['k']:TODAY for x in best[2:]})      # the first run learns what is already there, and leaves two to send
     if not topic or not 8<=hour<22: continue
     if days.get(g,[0])[0]!=TODAY: days[g]=[TODAY,0]
@@ -219,7 +219,7 @@ def tell(items,state,status):
       if len(brands)==2 or days[g][1]>=4: break
       if x['h'] in brands: continue
       why='used, condition %d/10'%x['cond'] if x.get('cond') else f"next shop asks Rs {x['usual']:,}" if x['alt'] else f"usually about Rs {x['usual']:,}"
-      m=dict(topic=f'{topic}-{name.lower()}',title=f"{name}: Rs {x['p']:,}, {why}",message=f"{x['t'][:90]} at {BRANDS[x['h']][0]}"+(' (comfort shoe)' if x.get('comf') else '')+(f". Sizes: {', '.join(x['sz'][:6])}" if x['sz'] else ''),click=x.get('url') or f"https://{x['h']}/products/{x['u']}",attach=x['img'],tags=['moneybag'])
+      m=dict(topic=f'{topic}-{name.lower()}',title=f"{name}: Rs {x['p']:,}, {why}",message=f"{x['t'][:90]} at {BRANDS[x['h']][0]}"+f". {'; '.join(x['why'][:3])}"+(f". Sizes: {', '.join(x['sz'][:6])}" if x['sz'] else ''),click=x.get('url') or f"https://{x['h']}/products/{x['u']}",attach=x['img'],tags=['moneybag'])
       try: urllib.request.urlopen(urllib.request.Request('https://ntfy.sh',json.dumps(m).encode()),timeout=20)
       except Exception as e: print('alert not sent',type(e).__name__);return
       sent[x['k']]=TODAY;brands.add(x['h']);days[g][1]+=1
@@ -256,10 +256,10 @@ def main():
       if err: status[h]=dict(ok=0,why=err);print('SKIPPED',h,err);continue
       state[h]=mem;items+=X;status[h]=dict(ok=1,n=len(X))
   if not items: sys.exit('no brand could be read')
-  habit=judge(items);tell(items,state,status)
+  habit=judge(items);quality.picks(items,shops.known);tell(items,state,status)
   keep=[]
   for h in status:
-    X=sorted((x for x in items if x['h']==h and x['real']>=.08 or x['h']==h and (x['drop']>=.08 or x.get('f') in('used','lot') or x.get('comf') and (x['cheaper'] or 0)>=.6)),key=lambda x:-x['score']);status[h].update(name=BRANDS[h][0],kept=min(len(X),MOST.get(h,PER_BRAND)))
+    X=sorted((x for x in items if x['h']==h and x['real']>=.08 or x['h']==h and (x['drop']>=.08 or x['top'] or x.get('f') in('used','lot') or x.get('comf') and (x['cheaper'] or 0)>=.6)),key=lambda x:(-x['top'],-x['score']));status[h].update(name=BRANDS[h][0],kept=min(len(X),MOST.get(h,PER_BRAND)))
     if h in habit: status[h].update(share=round(habit[h][0],2),usual=round(habit[h][1],2))
     seen={}                                        # the same design in many colours should not fill the list
     for x in X:
@@ -268,7 +268,7 @@ def main():
     status[h]['kept']=status[h].pop('_',0)
   keep.sort(key=lambda x:-x['score'])
   hs=list(BRANDS)
-  D=[dict(i=x['k'],b=hs.index(x['h']),t=x['t'][:90],u=x['u'],g=x['img'].split('?')[0],w=x['who'],c=x['cat'],p=x['p'],o=x['was'],n=x['usual'],r=round(x['real'],2),q=None if x['cheaper'] is None or x['alt'] else round(x['cheaper'],2),z=x['sz'][:14],a=x['all'],s=round(x['score']),**({'d':round(x['drop'],2)} if x['drop'] else {}),**({'v':1} if x['seen'] else {}),**({'f':x['f']} if x.get('f') else {}),**({'y':1} if x.get('comf') else {}),**({'e':x['cond']} if x.get('cond') else {}),**({'l':1} if x['low'] else {}),**({'k':[x['alt']['p'],hs.index(x['alt']['h']),x['shops'],x['alt'].get('url') or 'https://'+x['alt']['h']+'/products/'+x['alt']['u']]} if x['alt'] else {}),**({'L':x['url']} if x.get('url') else {}),**({'m':[x['stars'],x['reviews'],x.get('sold',''),int(bool(x.get('mall'))),x.get('seller','')]} if x.get('stars') else {}),**({'h2':round(x['habit'],2)} if x['who']=='tech' else {})) for x in keep]
+  D=[dict(i=x['k'],b=hs.index(x['h']),t=x['t'][:90],u=x['u'],g=x['img'].split('?')[0],w=x['who'],c=x['cat'],p=x['p'],o=x['was'],n=x['usual'],r=round(x['real'],2),q=None if x['cheaper'] is None or x['alt'] else round(x['cheaper'],2),z=x['sz'][:14],a=x['all'],s=round(x['score']),**({'d':round(x['drop'],2)} if x['drop'] else {}),**({'T':x['top'],'W':x['why']} if x['top'] else {}),**({'v':1} if x['seen'] else {}),**({'f':x['f']} if x.get('f') else {}),**({'y':1} if x.get('comf') else {}),**({'e':x['cond']} if x.get('cond') else {}),**({'l':1} if x['low'] else {}),**({'k':[x['alt']['p'],hs.index(x['alt']['h']),x['shops'],x['alt'].get('url') or 'https://'+x['alt']['h']+'/products/'+x['alt']['u']]} if x['alt'] else {}),**({'L':x['url']} if x.get('url') else {}),**({'m':[x['stars'],x['reviews'],x.get('sold',''),int(bool(x.get('mall'))),x.get('seller','')]} if x.get('stars') else {}),**({'h2':round(x['habit'],2)} if x['who']=='tech' else {})) for x in keep]
   # A shop that could not be read keeps its last good prices for two days, marked with their age.
   if prev:
     ph=[b['host'] for b in prev['brands']]

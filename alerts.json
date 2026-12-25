@@ -6,16 +6,15 @@
   "tech"
  ],
  "max_price": {
-  "men": 20000,
-  "women": 20000,
+  "men": 25000,
+  "women": 25000,
   "kids": 8000,
-  "tech": 100000
+  "tech": 150000
  },
- "min_score": {
-  "men": 82,
-  "women": 88,
-  "kids": 88,
+ "min_quality": {
+  "men": 78,
+  "women": 78,
+  "kids": 80,
   "tech": 78
- },
- "comfort_score": 78
+ }
 }
