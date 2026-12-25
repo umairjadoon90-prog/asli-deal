@@ -1,0 +1,84 @@
+"""Rule checks: python3 -B tests/rules.py  (every line must say PASS)"""
+import os,tempfile
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TMP=tempfile.mkdtemp()
+open(TMP+'/alerts.json','w').write('{"groups": ["men", "women", "kids", "tech"], "max_price": {"men": 25000, "women": 25000, "kids": 8000, "tech": 150000}, "min_quality": {"men": 78, "women": 78, "kids": 80, "tech": 78}}')
+os.chdir(TMP)
+# Checks of the judging rules with made-up price lists
+import sys,types;sys.path.insert(0,ROOT+'/tools');sys.dont_write_bytecode=True;import check as c
+T=c.TODAY;ok=lambda n,v:print('PASS' if v else 'FAIL',n)
+def P(i,pr,was=0,av=True,t='Men Jacket'): return dict(id=i,title=t,handle='x',product_type='',vendor='',tags=[],options=[dict(name='Size')],images=[dict(src='a')],published_at='2026-01-01',variants=[dict(available=av,price=str(pr),compare_at_price=str(was) if was else None,option1='M')])
+h='www.ndure.com'
+X,m=c.read(h,[P(1,5000,10000),P(2,5000,10000),P(3,5000,10000),P(4,3000,10000),P(5,9,0),P(6,500,0,False)],{});c.judge(X)
+ok('blanket 50% is no deal',X[0]['real']==0);ok('beyond the blanket is',abs(X[3]['real']-.4)<.01);ok('sold out and junk left out',len(X)==4)
+old={'1':[T-1,T-40,5000]};X,m=c.read(h,[P(1,3500,10000)],old);c.judge(X);x=X[0]
+ok('watched price wins over the tag',x['seen'] and x['usual']==5000 and abs(x['real']-.3)<.01);ok('drop noticed, lowest noticed',abs(x['drop']-.3)<.01 and x['low'])
+X,_=c.read(h,[P(1,5000,20000)],{'1':[T-1,T-40,5000]});c.judge(X);ok('raised tag, same price: no deal',X[0]['real']==0)
+X,_=c.read(h,[P(1,5000,9000)],{'1':[T-1,T-60,5000,T-3,9000]});c.judge(X);ok('price raised then cut back: no deal',X[0]['real']==0 and not X[0]['low'])
+X,_=c.read(h,[P(1,3000)],{'1':[T-1,T-5,5000]});c.judge(X);ok('watched 5 days: still an estimate',not X[0]['seen'] and X[0]['drop']>.3)
+for t,e in[("Women's Crop Bra",('women','socks')),('Boys Hoodie',('kids','winter')),('Men Slides',('men','shoes')),('3 Piece Unstitched Suit Women',('women','unstitched'))]: ok(t,c.sort_out(P(1,1,t=t),h)==e)
+sent=[];c.urllib.request.urlopen=lambda r,data=None,timeout=0:sent.append(r.data);c.os.environ['NTFY_TOPIC']='t';c.time=types.SimpleNamespace(time=lambda:0,gmtime=lambda:types.SimpleNamespace(tm_hour=7))
+import shops as sh
+def T(h,i,t,pr,was=0): p=P(i,pr,was,t=t);p['options']=[];p['tags']=['Electronics'];return c.read(h,[p],{})[0]
+a=T('telemart.pk',1,'Anex AG-649 Deluxe Grinder',10000,20000)+T('alfatah.pk',2,'ANEX GRINDER AG-649',8000)+T('telemart.pk',3,'Anex AG-650 Deluxe Grinder',5000);c.judge(a)
+ok('same model: dearer shop is no deal',a[0]['real']==0 and a[0]['alt']['k']=='2');ok('same model: cheaper shop is',abs(a[1]['real']-.2)<1e-9);ok('other model left alone',a[2]['alt'] is None)
+for x,y,e in[('Samsung Galaxy A07 4GB+64GB - PTA APPROVED','Samsung Galaxy A07 (4GB/64GB) Dual Sim',1),('Samsung Galaxy A07 4GB+64GB','Samsung Galaxy A07 6GB+128GB',0),('Infinix Hot 60 Pro 8GB/256GB','Infinix Hot 60 8GB/256GB',0),('Redmi 15C 4GB 128GB Non PTA','Redmi 15C 4GB 128GB',0),('Redmi Note 15 5G 8GB/256GB','Redmi Note 15 8GB/256GB',0)]: ok('phones '+x+' | '+y,(sh.same(x,'phone')==sh.same(y,'phone')!=None)==bool(e))
+ok('adult and junk items out',all(sh.kind(t,'',False,[]) is None for t in['Durex Condom 3Pcs','Femfresh Daily Intimate Wash','Toko D3 Delay Cream','Fossil Mens Quartz Watch','Minnie Mouse Lunch Bag']))
+def Z(t,r='4.8',n='200',mall=0): return len(list(sh.daraz_items(dict(mods=dict(listItems=[dict(name=t,itemId=1,itemUrl='//www.daraz.pk/products/a-i1.html?x',image='i',price='900',originalPrice='1800',ratingScore=r,review=n,icons=[dict(domClass=sh.MALL)] if mall else [])])),'audio')))
+ok('Daraz: unbranded, well rated: in',Z('Neckband bass')==1);ok('Daraz: poor rating out',Z('Neckband','3.9')==0);ok('Daraz: few ratings out',Z('Neckband','5','20')==0)
+ok('Daraz: likely copies out',all(Z(t)==0 for t in['100% Original Samsung 45W Charger','Logitech G304 Mouse','Orignal TWS Air pod','Xiaomi 20000mAh Power Bank','M10 Airpods Pro']));ok('Daraz: official shop in',Z('A4Tech OP-330S Wired Mouse',mall=1)==1)
+z=T('telemart.pk',1,'Zero Nova Earbuds',4000,10000)+T('telemart.pk',2,'Anker Cable',9000,10000)+T('telemart.pk',4,'Anker Cable B',9000,10000)+T('zerolifestyle.co',3,'Nova Earbuds',4000,10000);c.judge(z);ok('maker habit follows its goods to other shops',z[0]['real']==0)
+
+import os,json as J
+os.chdir(TMP)
+def R(h,i,t,pr,was=0,tags=(),body=''): p=P(i,pr,was,t=t);p['tags']=list(tags);p['body_html']=body;return c.read(h,[p],{})[0]
+ok('cheap new Skechers at an ordinary shop is out (copy)',R('chasevalue.pk',1,"Men's Skechers Shoes",3299)==[]);ok('Skechers at Bata stays',len(R('www.bata.com.pk',1,'Skechers - Men Shoes',16999,33999))==1)
+u=R('swag-kicks.com',1,'Skechers Go Walk Sneaker',1250,4500,['10/10','42','Footwear','Unisex']);ok('used: group by size, comfort, condition',u[0]['who']=='men' and u[0]['comf'] and u[0]['cond']==10 and u[0]['sz']==['42']);c.judge(u);ok('used: no invented discount',u[0]['real']==0)
+ok('used below 8/10 is out',R('swag-kicks.com',1,'Nike Sneaker',1250,0,['07/10','42','Footwear'])==[])
+ok('word comfort alone is not enough',not c.comfort('great comfort and comfortable') and c.comfort('memory foam sole') and c.comfort('cushioned sole, padded insole'))
+ok('closing words',bool(c.CLOSING.search('We are closing down, everything must go')) and not c.CLOSING.search('Free delivery. Store closing time 10pm. Close menu'))
+sentto=[];real=c.urllib.request.urlopen;c.urllib.request.urlopen=lambda r,data=None,timeout=0:sentto.append(J.loads(r.data));gm=c.time.gmtime
+class G: tm_hour=7
+c.time.gmtime=lambda *a:G;os.environ['NTFY_TOPIC']='x'
+def I(k,w,h,sc=95,**q): return dict(dict(k=k,who=w,h=h,cat='tops',p=1000,usual=3000,real=.6,drop=0,score=sc,all=0,sz=[],t='Xiaomi thing',u='u',img='i',alt=None,top=90,why=['good']),**q)
+L=[I(f'{w}{n}',w,h) for w in('men','women','kids','tech') for n,h in enumerate(('stylo.pk','www.bata.com.pk','www.ndure.com','www.servis.pk'))]
+st={};c.tell(L,st,{});t=[m['topic'] for m in sentto];ok('separate channels, two each',sorted(t)==sorted(['x-men','x-women','x-kids','x-gadgets']*2));n=len(sentto)
+c.tell(L,st,{});ok('never the same twice',len(sentto)==n);c.tell(L+[I(f'n{i}','men',h) for i,h in enumerate(('stylo.pk','www.bata.com.pk','www.ndure.com'))],st,{});ok('new ones are sent',len(sentto)==n+2)
+c.tell(L+[I(f'm{i}','men',h) for i,h in enumerate(('stylo.pk','www.bata.com.pk'))],st,{});ok('four a day at most',len(sentto)==n+2);G.tm_hour=20;c.tell([I('z','women','stylo.pk')],st,{});ok('quiet at night',len(sentto)==n+2);c.time.gmtime=gm
+
+import quality as q
+def K(h,i,t,pr,was,tags=(),body='',sizes=('40','41','42','43','44')):
+  p=P(i,pr,was,t=t);v=p['variants'][0];p['options']=[dict(name='Size')];p['variants']=[dict(v,option1=z) for z in sizes];p['tags']=list(tags);p['body_html']=body;return c.read(h,[p],{})[0]
+def top(*L):
+  X=sum(L,[]);
+  for x in X: x.update(usual=x['was'] or x['p'],real=1-x['p']/x['was'] if x['was'] else 0,alt=None,drop=0)
+  q.picks(X,None);return [x['top'] for x in X]
+ok('leather office shoe is a pick',top(K('www.hushpuppies.com.pk',1,'Men Oxford Shoes',5399,8999,body='real leather, cushioned'))[0]>=90)
+ok('cheap slipper, cap, cushion are never picks',top(K('stylo.pk',1,'Women Formal Slipper',999,3160),K('chasevalue.pk',2,"Men's P-Cap",199,499),K('www.gulahmedshop.com',3,'Velvet Cushion Cover',708,1416),K('www.calza.com.pk',4,'Men Sneakers Shoes',1889,6000))==[0]*4)
+ok('synthetic no-name shoe is no pick',top(K('www.urbansole.com.pk',1,'Men Shoes X',3000,8000,body='synthetic upper, cushioned, padded insole'))==[0])
+ok('one size left is no pick',top(K('www.hushpuppies.com.pk',1,'Men Oxford Shoes',5399,8999))[0]>0 and top([dict(K('www.hushpuppies.com.pk',1,'Men Oxford Shoes',5399,8999)[0],sz=['44'])])==[0])
+ok('Bata Skechers count as shoes',K('www.bata.com.pk',1,'Skechers - Men',16999,33999,['Skechers'])[0]['cat']=='shoes' and top(K('www.bata.com.pk',1,'Skechers - Men',16999,33999,['Skechers']))[0]>=78)
+
+def W(h,t,pr,was,i=1): r=K(h,i,t,pr,was,sizes=('Default Title',)); return r[0] if r else None
+ok('cheap and copy watches are thrown out',not any((W('chasevalue.pk',"Men's Tissot PRX Watch",1499,None),W('stylo.pk','Women Watch',999,2000),W('telemart.pk','Naviforce NF 8074 Men Watch',8229,9999),W('watchclubpakistan.pk','Seiko Nautilus mod Automatic',58500,68500))))
+ok('real watch kept',W('timeporium.com',"Citizen AU1060-51E Eco-Drive Men's Watch",64000,71000)['cat']=='watch')
+ok('model numbers match across dealers',q.reference('Casio MTP-1303SG-7A Men','timeporium.com')==q.reference('MTP-1303SG-7AVDF','ecasiocentre.pk')=='watch MTP1303SG7A')
+ok('a pair or a pre-owned one is not compared',q.reference('Casio MTP-1303D-1A & LTP-1303D-1A His & Hers','ecasiocentre.pk') is None and q.reference('Omega Seamaster 210.30.42.20.01.001 (Pre-owned)','watchclubpakistan.pk') is None)
+ok('automatic calendar is not automatic','automatic' not in q.about(dict(title='Casio AQ-230A',body_html='Automatic calendar'))['feat'] and 'automatic' in q.about(dict(title='Orient Bambino Automatic'))['feat'])
+
+L=lambda h,t,pr,was=None,body='genuine leather',ty='':q.leather(dict(P(1,pr,was,t=t),body_html=body,product_type=ty),h)
+ok('leather jacket and backpack are found',L('idreesleather.com','Bomber Leather Jacket',16300)==('men','leather') and L('www.houseofleather.pk','Full-Grain Leather Travel Backpack',15572)==('men','leather'))
+ok('fake leather and small cases are not',L('breakout.com.pk','Leather Jacket',9000,body='faux leather')!=('men','leather') and L('www.houseofleather.pk','Leather Key Pouch',2133)==('','skip') and L('www.thejacketmaker.pk','Custom Alfie Leather Coat x 8',37200)==('','skip'))
+ok('lot shops with high prices are gone','imports.pk' not in c.BRANDS and 'galaxiee.com' not in c.BRANDS)
+ok('faulty or printed leftovers are no picks',q.leftover_pick(dict(t="Men's Minor Fault Zipper Jacket",cat='winter',p=1399,sz=['S','M','L'],below=.8)) is None and q.leftover_pick(dict(t="Men's Quilted Puffer Jacket",cat='winter',p=3399,sz=['S','M','L'],below=.6))[0]>=80)
+
+import json
+ok('notifications are off in the real settings',json.load(open(ROOT+'/alerts.json'))['groups']==[] and 'NTFY' not in open(ROOT+'/.github/workflows/check.yml').read())
+
+many=sum((K('www.hushpuppies.com.pk',i,'Men Oxford Shoes '+'abcdefghijklmnopqrstuvwxyz'[i%26]*3+'xyz'[i//26],5399,8999,body='real leather, cushioned') for i in range(50)),[])
+ok('good shoes are not hidden by a small limit',sum(t>0 for t in top(*[[x] for x in many]))==50)
+
+ok('copy Jordans are thrown out',K('jangomall.com',1,'Nike Air Jordan By Saledi Fashion Shoes',5999,18000)==[] and len(K('jangomall.com',1,'New Balance 471 Shoes',20680,82860))==1)
+import shops as sh
+H=lambda u:{'po0.html':'"availability":"in stock" "availability":"http:\\/\\/schema.org\\/InStock"','po1.html':'"availability":"out of stock" "availability":"http:\\/\\/schema.org\\/InStock"'}[u]
+ok('sold-out PriceOye items are found',sh.in_stock([dict(k='a',url='po0.html'),dict(k='b',url='po1.html'),dict(k='c',url='missing.html')],H)=={'a'})
+ok('pre-orders are not shown',K('ecasiocentre.pk',1,'Casio AE-1200WHL-5AV Watch',9000,12000,['pre-order'])==[])
