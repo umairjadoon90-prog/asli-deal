@@ -19,7 +19,7 @@ HIDDEN={'www.exportleftovers.com':'leftover','swag-kicks.com':'used'}      # sel
 CLEAR=re.compile(r'clearance|closing (down|sale)|final sale|last pieces?',re.I)
 CLOSING=re.compile(r'(store|shop|business|brand|we are|we.re) (is |are )?(closing|shutting) (down|sale|forever)|closing[- ]down|going out of business|winding up|closure sale',re.I)
 FOREIGN=re.compile(r'\b(skechers?|nike|adidas|puma|new balance|reebok|jordan|asics|under armou?r|converse|vans|crocs|yeezy|gucci|balenciaga)\b',re.I)
-GENUINE=('swag-kicks.com','www.bata.com.pk','jangomall.com','www.hushpuppies.com.pk')      # elsewhere a new pair of these for a few thousand rupees is a copy
+GENUINE=('swag-kicks.com','www.bata.com.pk','www.hushpuppies.com.pk')      # elsewhere a new pair of these for a few thousand rupees is a copy
 SOFT=re.compile(r'memory foam|memory impression|ortholite|arch ?(?:fit|support)|go ?walk|slip-?ins|fresh foam|shock absor|\bbounce',re.I);PAD=re.compile(r'cushion(?:ed|ing)|padded insole|soft insole|soft footbed|cushiony',re.I)
 def comfort(t):
   """Shoes the shop itself describes with a real comfort feature; the bare word "comfort" is on everything."""

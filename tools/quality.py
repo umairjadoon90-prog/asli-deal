@@ -11,8 +11,8 @@ GOODS=R(r"(genuine|real|pure|full[- ]grain|cow|100%) leather|leather upper|upper
 CLOTH=R(r"100% cotton|pure cotton|cotton|wool(?:len)?|cashmere|linen|silk|lawn|khaddar|karandi|cambric|jacquard|denim|fleece|leather")
 SOLES=[(R(p),n) for p,n in((r'memory foam|memory impression','memory foam'),(r'ortholite','OrthoLite insole'),(r'arch ?(?:fit|support)','arch support'),(r'go ?walk','Go Walk sole'),(r'slip-?ins','slip-in heel'),(r'fresh foam','Fresh Foam sole'),(r'shock absor\w*','shock-absorbing sole'),(r'bounce','Bounce sole'),(r'cushion(?:ed|ing)','cushioned'),(r'(?:padded|soft) insole','padded insole'))]
 NOSHOE=R(r"slides?|slippers?|slipon slipper|flip[- ]?flops?|thongs?|chapp?als?|crocs?|clogs?|cleats?|soccer|football|fg|ag|light-?up|foamies|wedge|rainbow|glitter|softy|paint|custom|bath|sample|heely?s?|basketball|spikes?|track")
-NOCLOTH=R(r"shorts?|sando|vests?|caps?|p-cap|socks|ties?|minor fault|dupatta|stole|tights?|leggings?|pajamas?|pyjamas?|sleep|night|inner|tank|crop(?:ped)?|sleeveless|filler|slip")
-NOTECH=R(r"cables?|adapters?|clips?|straps?|cleaner|cover|case|holder|stand|filter|jacket|lights?|charger cable|car charger|glass")
+NOCLOTH=R(r"shorts?|sando|vests?|caps?|p-cap|socks|ties?|minor fault|dupatta|stole|tights?|leggings?|pajamas?|pyjamas?|sleep|night|inner|tank|crop(?:ped)?|synthetic|sleeveless|filler|slip")
+NOTECH=R(r"cables?|adapters?|clips?|straps?|cleaner|cover|case|holder|stand|filter|jacket|lights?|charger cable|car charger|glass|airmars|xkt.*")
 OPEN=R(r"sandals?|slippers?|slides?|chapp?als?|peshawari|mules?|flip[- ]?flops?|birken\w*|thongs?")
 BED=R(r"bed ?sheets?|bed ?ding|bed ?set|comforters?|quilts?|duvet|blankets?")
 
@@ -66,7 +66,7 @@ def picks(items,known):
       if NOTECH.search(t) or not MAKERS.search(t) or x['cat'] in('case','gadget'): continue
       if x['h']=='www.daraz.pk' and not x.get('mall'): continue
       near=x['alt'] is not None and x['real']>=.08
-      if not near and x['real']<.25 or save<700: continue
+      if not near and x['real']<.18 or save<600: continue
       if x['stars'] <4.2 if x.get('stars') and x.get('reviews',0)>=5 else False: continue
       m=45+60*min(.6,x['real'])+(20 if near else 0)+(8 if x.get('reviews',0)>=20 else 0)+min(8,save/2500);why=[MAKERS.search(t)[0].title()+', a known maker']+(['cheaper than the next shop today'] if near else [])
     elif x['who']=='home':
@@ -75,7 +75,7 @@ def picks(items,known):
     elif x['cat'] in('winter','eastern','unstitched','tops','bottoms') and x['who'] in('men','women','kids'):
       if x['h'] not in CLOTH_SHOPS or NOCLOTH.search(t) or not many: continue
       # A better-than-ordinary item of its kind, now at an ordinary price or less.
-      if cls<.6 or x['real']<(.3 if x['h']=='www.exportleftovers.com' else .4) or save<(700 if x['who']=='kids' else 1200): continue
+      if cls<.5 or x['real']<.3 or save<(600 if x['who']=='kids' else 900): continue
       m=36+60*min(.6,x['real'])+22*(cls-.5)*2*.5+(6 if q.get('cloth') and q['cloth'] not in('fleece',) else 0)+(4 if x['cat']=='winter' else 0);why=[f'usually costs more than {round(cls*100)}% of its kind']+([q['cloth']] if q.get('cloth') else [])
     else: continue
     if x['drop']>=.15: m+=10
@@ -86,7 +86,7 @@ def picks(items,known):
   for x in sorted(items,key=lambda x:-x['top']):
     if not x['top']: break
     k=(x['h'],x['same'] or re.sub(r'[^a-z ]','',x['t'].lower())[:28].strip(),x['p']);g=(x['h'],x['who'],x['cat'],bool((x.get('about') or {}).get('open')),lkind(x['t']) if x['cat']=='leather' else '');u=(x['who'],x['cat'],g[4]);w=(x['who'],x['why'][0]) if x['cat']=='watch' else None      # no maker may fill the watches
-    if k in seen or w and n.get(w,0)>=8 or n.get(g,0)>=((4 if g[3] else 12) if x['cat']=='shoes' else 10 if x['cat']=='watch' else 6) or n.get(u,0)>=(40 if x['cat'] in('shoes','watch') else 8 if g[4] in('belt','wallet') else 20): x['top']=0;continue
+    if k in seen or w and n.get(w,0)>=20 or n.get(g,0)>=((12 if g[3] else 60) if x['cat']=='shoes' else 30 if x['cat']=='watch' else 20) or n.get(u,0)>=(200 if x['cat']=='shoes' else 90 if x['cat']=='watch' else 12 if g[4] in('belt','wallet') else 60): x['top']=0;continue
     seen.add(k);n[g]=n.get(g,0)+1;n[u]=n.get(u,0)+1
     if w: n[w]=n.get(w,0)+1
 
