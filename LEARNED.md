@@ -17,6 +17,10 @@ Read this before changing which deals are shown. Add a dated line whenever somet
 - 2026-12-25 A his-and-hers pair must not be compared with one watch.
 - 2026-12-25 Look at the product pictures of new picks; faults show there that rules miss.
 - 2026-12-25 Reading many shops at once from GitHub gets refused; one request a second works. Daraz stops part-way.
+- 2026-12-25 Read the small print: Payless Factory Outlet's "Arch fit Slipins-232356" says "Premium Replica", and Jango Mall's Gucci, Dior and Louis Vuitton say "Grade 1:1". But Swag Kicks writes "not a replica", which must be believed.
+- 2026-12-25 Over half of the first picks had been in the shops for more than a year. Clothes older than about 13 months and ordinary shoes older than 18 months are left out; leather, watches and used shoes do not age that way.
+- 2026-12-25 "Today's best" holds at most 15, two for each shop, and what was shown for days makes room.
 
 ## Shops looked at and not used
 Sharrys and Barcode Garments (mostly plain prints), Clad Forte (very small), Export Club, Qurat Clothing, The Watches Inc, PakWatchCollector and The Luxury Leather (no public price list), Khaadi, Sapphire, Czone, Paklap, HomeShopping (cannot be read).
+Tested on 2026-12-25 from another AI's list: Dalazak Imports and Wolveyes (ordinary prices); iwatches.pk, watchstation.pk, brandsjustpriceless.com (did not answer); ZAH Computers, AllMyTech, SW Computers, Refurbed.pk, Factory Outlet Shoes (no readable price list). OLX and Facebook are left out: private sellers, many fakes, nothing to check them against.

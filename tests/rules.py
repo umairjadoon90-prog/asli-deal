@@ -88,3 +88,11 @@ pp=[dict(sh.product(f'p{i}',f'Baseus Power Bank {i}',f'https://priceoye.pk/x{i}'
 it=c.read('priceoye.pk',pp,{})[0];c.judge(it);r0={x['k']:x['real'] for x in it}
 left,_=c.without(it,{'p0'})
 ok('removing a sold-out item does not change the other discounts',len(left)==59 and all(abs(x['real']-r0[x['k']])<.02 for x in left) and r0['p1']>.4)
+
+ok('a shop saying "not a replica" is believed, "replica" is thrown out',not c.copy(dict(title='Nike Flex',body_html='Not a fake / Not a first copy / Not a replica. 100% Original')) and c.copy(dict(title='Arch fit Slipins-232356',body_html='Breathable Premium Replica')) and c.copy(dict(title='Loafers',body_html='Grade 1:1 Premium Quality')))
+def Y(k,top,**w): return dict(dict(k=k,h='h'+k,t='Thing '+k,cat='winter',who='men',top=top,usual=9000,p=5000,real=.44,drop=0,alt=None,why=[],age=50,about={}),**w)
+b=q.best([Y('a',95),Y('b',70),Y('c',90,real=.2),Y('d',85,drop=.3)],{},100)
+ok('today’s best needs quality and proof',[x['k'] for x in b]==['d','a'])
+ok('no shop fills today’s best',len(q.best([Y(str(i),90,h='one') for i in range(9)],{},100))==2)
+sh_={'a':90};b=q.best([Y('a',90),Y('n',89)],sh_,100);ok('old finds make room for new ones',b[0]['k']=='n')
+old=K('www.gulahmedshop.com',1,'Men Wool Coat',4000,9000);old[0]['age']=700;ok('last year’s fashion is no pick',top(old)==[0])
