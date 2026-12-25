@@ -11,6 +11,7 @@ Read this before changing which deals are shown. Add a dated line whenever somet
 ## Lessons
 - 2026-12-25 A crossed-out price means nothing by itself; many shops are "on sale" all year. Compare with the shop's usual discount, another shop, or remembered prices.
 - 2026-12-25 PriceOye lists sold-out goods as available. Only the item page tells.
+- 2026-12-25 After removing sold-out goods, judge a shop again with its undiscounted goods still in the list, or its real deals disappear (PriceOye fell from 300 to 68).
 - 2026-12-25 Afridi Imports and Galaxiee call goods "lot" but charge normal prices: removed.
 - 2026-12-25 Marketplaces hold copies: "Air Jordan by Saledi" at Jango Mall, "Tissot PRX" for Rs 1,499 at Chase Value, "Seiko mod" at Watch Club Pakistan.
 - 2026-12-25 A his-and-hers pair must not be compared with one watch.

@@ -82,3 +82,9 @@ import shops as sh
 H=lambda u:{'po0.html':'"availability":"in stock" "availability":"http:\\/\\/schema.org\\/InStock"','po1.html':'"availability":"out of stock" "availability":"http:\\/\\/schema.org\\/InStock"'}[u]
 ok('sold-out PriceOye items are found',sh.in_stock([dict(k='a',url='po0.html'),dict(k='b',url='po1.html'),dict(k='c',url='missing.html')],H)=={'a'})
 ok('pre-orders are not shown',K('ecasiocentre.pk',1,'Casio AE-1200WHL-5AV Watch',9000,12000,['pre-order'])==[])
+
+from collections import Counter
+pp=[dict(sh.product(f'p{i}',f'Baseus Power Bank {i}',f'https://priceoye.pk/x{i}','i',5000 if i<10 else 9900,10000,'power')) for i in range(60)]
+it=c.read('priceoye.pk',pp,{})[0];c.judge(it);r0={x['k']:x['real'] for x in it}
+left,_=c.without(it,{'p0'})
+ok('removing a sold-out item does not change the other discounts',len(left)==59 and all(abs(x['real']-r0[x['k']])<.02 for x in left) and r0['p1']>.4)

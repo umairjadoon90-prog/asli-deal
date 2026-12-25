@@ -205,6 +205,11 @@ def judge(items):
     if x.get('f')=='lot' and x['real']<.08: x['score']=30+(10 if shops.known(x['t']) else 0)
   return habit
 
+def without(items,gone):
+  """Judges again without the sold-out goods. The shop's other goods must stay in, or its usual discount would be worked out from its deals alone."""
+  items=[x for x in items if x['k'] not in gone];habit=judge(items);quality.picks(items,shops.known)
+  return items,habit
+
 GROUPS={'men':'Men','women':'Women','kids':'Kids','tech':'Gadgets'}
 def tell(items,state,status):
   """Phone alerts through ntfy.sh, only when the NTFY_TOPIC secret is set. Each group has its own channel: <topic>-men, -women, -kids, -gadgets.
@@ -268,7 +273,8 @@ def main():
     # PriceOye lists sold-out goods as if they were there, so every one we would show or compare with is opened first.
     alts={x['alt']['k'] for x in items if x['alt']};C=[x for x in items if x['h']=='priceoye.pk' and (x['real']>=.08 or x['top'] or x['drop'] or x['k'] in alts)]
     ok=shops.in_stock(C);print('PriceOye:',len(C),'opened,',len(C)-len(ok),'sold out or unclear')
-    items=[x for x in items if x['h']!='priceoye.pk' or x['k'] in ok];habit=judge(items);quality.picks(items,shops.known)
+    items,habit=without(items,{x['k'] for x in C}-ok)
+    items=[x for x in items if x['h']!='priceoye.pk' or x['k'] in ok]
   tell(items,state,status)
   keep=[]
   for h in status:
