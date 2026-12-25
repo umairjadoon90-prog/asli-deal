@@ -12,7 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Read prices and publish
-        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: |
           set -e
           mkdir site

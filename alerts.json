@@ -1,10 +1,5 @@
 {
- "groups": [
-  "men",
-  "women",
-  "kids",
-  "tech"
- ],
+ "groups": [],
  "max_price": {
   "men": 25000,
   "women": 25000,
