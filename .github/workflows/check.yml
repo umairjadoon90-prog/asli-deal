@@ -8,7 +8,7 @@ concurrency: {group: check}
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Read prices and publish
@@ -17,7 +17,7 @@ jobs:
           set -e
           mkdir site
           # Never start from an empty memory because of a network fault.
-          if git ls-remote --exit-code origin refs/heads/gh-pages; then git fetch -q --depth 1 origin gh-pages; git show FETCH_HEAD:state.json > site/state.json; fi
+          if git ls-remote --exit-code origin refs/heads/gh-pages; then git fetch -q --depth 1 origin gh-pages; git show FETCH_HEAD:state.json > site/state.json; git show FETCH_HEAD:deals.json > site/deals.json || rm -f site/deals.json; fi
           python3 tools/check.py site/state.json site/deals.json
           cp web/* site/ && touch site/.nojekyll
           cd site && git init -q -b gh-pages && git add -A

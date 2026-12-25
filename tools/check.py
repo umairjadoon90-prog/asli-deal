@@ -4,7 +4,7 @@ Usage: check.py <state.json> <deals.json> [--cache DIR]   (--cache reads saved l
 A shop's crossed-out price is not trusted. What an item "usually" costs is
  1. the price we have seen ourselves for most of the last 90 days, once we have watched it for 14 days;
  2. until then, an estimate: the crossed-out price less the discount that brand gives on almost everything."""
-import bisect,gzip,html,json,os,re,statistics,sys,time,urllib.request
+import bisect,gzip,html,json,os,re,statistics,sys,threading,time,urllib.error,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import shops
 BRANDS={'outfitters.com.pk':('Outfitters',''),'breakout.com.pk':('Breakout',''),'engine.com.pk':('Engine',''),'www.gulahmedshop.com':('Gul Ahmed',''),'www.junaidjamshed.com':('J.',''),
@@ -30,14 +30,26 @@ def condition(p):
 WATCHED,WINDOW,PER_BRAND=14,90,450
 MOST={'www.daraz.pk':1200}
 TODAY=int(time.time()//86400)
-def get(u,tries=3):
+PACE=1.0 if os.environ.get('CI') else .25
+_lock=threading.Lock();_next=[0.]
+def turn(pause=0):
+  """One request at a time for all shops together, PACE seconds apart; a shop that says "too many" makes everybody wait."""
+  with _lock:
+    now=time.time()
+    if pause: _next[0]=max(_next[0],now+pause);return
+    at=max(now,_next[0]);_next[0]=at+PACE
+  time.sleep(max(0,at-now))
+def get(u,tries=6):
   for i in range(tries):
+    turn()
     try:
       r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; price-checker)','Accept-Encoding':'gzip'}),timeout=40);b=r.read()
       return json.loads(gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b)
     except Exception as e:
-      if i==tries-1: raise
-      time.sleep(3*(i+1))
+      if i==tries-1 or isinstance(e,urllib.error.HTTPError) and e.code in(401,403,404): raise
+      if getattr(e,'code',0)==429:
+        w=e.headers.get('Retry-After') or '';n=min(120,int(w) if w.isdigit() else 15*(i+1));print('asked to wait',n,'s by',u.split('/')[2],flush=True);turn(n)
+      else: time.sleep(3*(i+1))
 def fetch(h):
   if h=='www.daraz.pk': return shops.daraz()
   if h=='priceoye.pk': return shops.priceoye()
@@ -49,7 +61,6 @@ def fetch(h):
     P=get(f'https://{h}/products.json?limit=250&page={p}')['products']
     for x in P: out[x['id']]=x
     if len(P)<250: break
-    time.sleep(.4)
   return list(out.values())
 
 W=lambda s:re.compile(r'(?<![a-z])(?:'+s+r')(?![a-z])')
@@ -221,7 +232,7 @@ def main():
   def closing(h):
     """Does the shop itself say on its front page that it is closing down?"""
     if cache or h in('www.daraz.pk','priceoye.pk'): return
-    try: t=re.sub(r'<(script|style).*?</\1>|<[^>]+>',' ',shops.page(f'https://{h}/',1),flags=re.S);return bool(CLOSING.search(t))
+    try: turn();t=re.sub(r'<(script|style).*?</\1>|<[^>]+>',' ',shops.page(f'https://{h}/',1),flags=re.S);return bool(CLOSING.search(t))
     except Exception: return
   def one(h):
     try:
@@ -230,7 +241,9 @@ def main():
       return h,P,''
     except Exception as e: return h,None,f'{type(e).__name__}: {e}'[:160]
   items=[];status={};shut=set()
-  with ThreadPoolExecutor(len(BRANDS)) as ex:
+  try: prev=json.load(open(out_f))
+  except (FileNotFoundError,ValueError): prev=None
+  with ThreadPoolExecutor(8) as ex:
     for h,P,err in ex.map(one,BRANDS):
       old=state.get(h,{})
       if P is not None:
@@ -256,8 +269,21 @@ def main():
   keep.sort(key=lambda x:-x['score'])
   hs=list(BRANDS)
   D=[dict(i=x['k'],b=hs.index(x['h']),t=x['t'][:90],u=x['u'],g=x['img'].split('?')[0],w=x['who'],c=x['cat'],p=x['p'],o=x['was'],n=x['usual'],r=round(x['real'],2),q=None if x['cheaper'] is None or x['alt'] else round(x['cheaper'],2),z=x['sz'][:14],a=x['all'],s=round(x['score']),**({'d':round(x['drop'],2)} if x['drop'] else {}),**({'v':1} if x['seen'] else {}),**({'f':x['f']} if x.get('f') else {}),**({'y':1} if x.get('comf') else {}),**({'e':x['cond']} if x.get('cond') else {}),**({'l':1} if x['low'] else {}),**({'k':[x['alt']['p'],hs.index(x['alt']['h']),x['shops'],x['alt'].get('url') or 'https://'+x['alt']['h']+'/products/'+x['alt']['u']]} if x['alt'] else {}),**({'L':x['url']} if x.get('url') else {}),**({'m':[x['stars'],x['reviews'],x.get('sold',''),int(bool(x.get('mall'))),x.get('seller','')]} if x.get('stars') else {}),**({'h2':round(x['habit'],2)} if x['who']=='tech' else {})) for x in keep]
+  # A shop that could not be read keeps its last good prices for two days, marked with their age.
+  if prev:
+    ph=[b['host'] for b in prev['brands']]
+    for b in prev['brands']:
+      h=b['host'];at=b.get('asof',prev['at'])
+      if h in status and not status[h]['ok'] and b.get('ok') and time.time()-at<172800:
+        status[h]={**{k:v for k,v in b.items() if k!='host'},'asof':at,'why':status[h]['why']}
+        for x in prev['deals']:
+          if ph[x['b']]==h and not('k' in x and ph[x['k'][1]] not in hs):
+            x={**x,'b':hs.index(h)}
+            if 'k' in x: x['k']=[x['k'][0],hs.index(ph[x['k'][1]]),*x['k'][2:]]
+            D.append(x)
+    D.sort(key=lambda x:-x['s'])
   first=min((v[1] for h,m in state.items() if h[0]!='_' for v in m.values()),default=TODAY)
-  json.dump(dict(at=int(time.time()),since=first,total=len(items),onsale=sum(x['was']>0 for x in items),brands=[dict(host=h,**status[h]) if 'name' in status[h] else dict(host=h,name=BRANDS[h][0],**status[h]) for h in hs],deals=D),open(out_f,'w'),ensure_ascii=False,separators=(',',':'))
+  json.dump(dict(at=int(time.time()),since=first,total=sum(b.get('n') or 0 for b in status.values()),onsale=round(sum((b.get('n') or 0)*(b.get('share') or 0) for b in status.values())),brands=[dict(host=h,**status[h]) if 'name' in status[h] else dict(host=h,name=BRANDS[h][0],**status[h]) for h in hs],deals=D),open(out_f,'w'),ensure_ascii=False,separators=(',',':'))
   json.dump(state,open(state_f,'w'),separators=(',',':'))
   print(len(items),'in stock;',len(D),'kept;',sum(status[h]['ok'] for h in hs),'of',len(hs),'brands')
 if __name__=='__main__': main()
