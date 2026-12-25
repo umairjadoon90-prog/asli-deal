@@ -2,9 +2,9 @@
 A discount alone never makes a pick. The maker, the class of the item (what it usually costs next to others of its kind), the material and the sizes left decide."""
 import bisect,re
 R=lambda s:re.compile(r'(?<![a-z])(?:'+s+r')(?![a-z])',re.I)
-WORLD=R(r"skechers?|clarks|ecco|rockport|new balance|nike|adidas|asics|reebok|puma|timberland|geox|hoka|brooks|saucony|merrell|columbia|cole haan|hush puppies|weinbrenner|camper|aldo|call it spring|steve madden|tommy hilfiger|calvin klein|under armou?r|on cloud|salomon|birkenstock|dr\.? ?martens|lacoste|vans|converse|mizuno")
+WORLD=R(r"skechers?|clarks|ecco|rockport|new balance|nike|adidas|asics|reebok|puma|timberland|geox|hoka|brooks|saucony|merrell|columbia|cole haan|hush puppies|weinbrenner|camper|aldo|steve madden|tommy hilfiger|calvin klein|under armou?r|on cloud|salomon|birkenstock|dr\.? ?martens|lacoste|vans|converse|mizuno")
 WALK=R(r"skechers?|clarks|ecco|rockport|new balance|asics|hoka|brooks|saucony|merrell|geox|mizuno|cole haan|nike|adidas|reebok|puma|under armou?r")
-SHOE_SHOPS=('www.hushpuppies.com.pk','www.bata.com.pk','www.urbansole.com.pk','www.ndure.com','jangomall.com','breakout.com.pk','outfitters.com.pk','www.julke.pk','paylessfactoryoutlet.com')
+SHOE_SHOPS=('www.hushpuppies.com.pk','www.bata.com.pk','www.urbansole.com.pk','www.ndure.com','jangomall.com','breakout.com.pk','outfitters.com.pk','www.julke.pk','paylessfactoryoutlet.com','stepabove.pk','gomilaintersole.pk')
 CLOTH_SHOPS=('outfitters.com.pk','breakout.com.pk','engine.com.pk','www.gulahmedshop.com','www.junaidjamshed.com','www.almirah.com.pk','www.alkaramstudio.com','bonanzasatrangi.com','nishatlinen.com','beechtree.pk','pk.ethnc.com','www.exportleftovers.com')
 MAKERS=R(r"samsung|apple|iphone|xiaomi|redmi|poco|oneplus|google|sony|jbl|anker|soundcore|baseus|ugreen|joyroom|amazfit|haylou|soundpeats|edifier|skullcandy|sennheiser|bose|marshall|logitech|razer|hyperx|a4tech|redragon|sandisk|kingston|samsung|seagate|western digital|crucial|adata|lexar|tp-?link|philips|braun|panasonic|kenwood|dawlance|haier|gree|orient|pel|tcl|lg|hisense|dyson|tefal|moulinex|delonghi|black ?(?:&|and|\+) ?decker|bosch|canon|epson|hp|dell|lenovo|asus|acer|msi|aoc|viewsonic|super asia|westpoint|anex|remington|babyliss|oraimo|audionic")
 GOODS=R(r"(genuine|real|pure|full[- ]grain|cow|100%) leather|leather upper|upper(?: material)?:? ?(?:genuine )?leather|nubuck|suede");SYNTH=R(r"synthetic|artificial leather|faux|rexine|pu|pvc|vegan leather")
@@ -16,11 +16,13 @@ NOTECH=R(r"cables?|adapters?|clips?|straps?|cleaner|cover|case|holder|stand|filt
 OPEN=R(r"sandals?|slippers?|slides?|chapp?als?|peshawari|mules?|flip[- ]?flops?|birken\w*|thongs?")
 BED=R(r"bed ?sheets?|bed ?ding|bed ?set|comforters?|quilts?|duvet|blankets?")
 
-def about(p):
+PLAIN=R(r'(?:genuine|real|pure|100%|full[- ]grain|top[- ]grain|cow|calf|sheep|goat) ?(?:hide )?(?:leather|suede)|cow ?hide|calfskin|sheepskin')
+def about(p,h=None):
   """What the shop's own text says about material and comfort."""
-  t=re.sub('<[^>]+>|&nbsp;',' ',p.get('body_html') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else [])+' '+p['title'];g=GOODS.search(t)
+  t=re.sub('<[^>]+>|&nbsp;',' ',p.get('body_html') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else [])+' '+p['title'];g=(PLAIN if h in('breakout.com.pk','outfitters.com.pk') else GOODS).search(t) or h=='gomilaintersole.pk' and re.search(r'\b(?:calf|grain|suede|patent) ?(?:leather)?',t,re.I)      # a fashion shop's "suede" is a look, not a material
   flat=p.get('vendor','').lower().startswith('julk') and p.get('product_type') in('Flats','Comfort')      # mostly open sandals there
-  return dict(grain=next((n for r,n in((r'full[- ]grain','full-grain leather'),(r'top[- ]grain','top-grain leather'),(r'sheep ?skin|lamb ?skin|sheep leather|lamb leather','soft sheep leather'),(r'cow ?hide|cow leather','cow leather')) if re.search(r,t,re.I)),''),feat=[n for r,n in FEAT if r.search(t)][:3],open=flat or bool(OPEN.search(p['title']+' '+(p.get('product_type') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else []))),leather=bool(g) and not re.search(r'faux|artificial leather|vegan leather|synthetic leather|pu leather',t,re.I),synth=bool(SYNTH.search(t)),sole=[n for r,n in SOLES if r.search(t)][:3],cloth=(CLOTH.search(p['title']+' '+t) or [''])[0].lower())
+  return dict(office=bool(re.search(r'\boffice\b|\bformal\b|dress shoe|oxford|derby|brogue|loafer',t,re.I)),grain=next((n for r,n in((r'full[- ]grain','full-grain leather'),(r'top[- ]grain','top-grain leather'),(r'sheep ?skin|lamb ?skin|sheep leather|lamb leather','soft sheep leather'),(r'cow ?hide|cow leather','cow leather')) if re.search(r,t,re.I)),''),feat=[n for r,n in FEAT if r.search(t)][:3],open=flat or bool(OPEN.search(p['title']+' '+(p.get('product_type') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else []))),leather=bool(g) and not re.search(r'faux|artificial leather|vegan leather|synthetic leather|pu leather',t,re.I),synth=bool(SYNTH.search(t)),sole=[n for r,n in SOLES if r.search(t)][:3],cloth=(CLOTH.search(p['title']+' '+re.sub(r'\b(?:denim|leather)\b','',t,flags=re.I)) or [''])[0].lower(),plastic=bool(re.search(r'\b(?:acrylic|polyester|nylon)\b',t,re.I)) and not re.search(r'cotton|wool|linen',t,re.I))      # "wear it with denim" does not make a T-shirt denim
+
 
 def piece(t):
   return next((n for n,r in(('jacket',r'jacket|coat|puffer'),('knit',r'sweater|cardigan|knit|pullover'),('denim',r'jeans?|denim')) if re.search(rf'\b({r})',t,re.I)),'')
@@ -36,7 +38,7 @@ def picks(items,known):
     if x['h'] in CLOTH_SHOPS and x.get('f')!='leftover' and x['who'] in('men','women','kids'): main.setdefault((x['who'],x['cat'],piece(x['t'])),[]).append(x['p'])
   for x in items:
     x['top']=0;t=x['t'];q=x.get('about') or {};L=kind.get((x['who'],x['cat']),[]);cls=bisect.bisect_left(L,x['usual'])/len(L) if len(L)>=30 else .5
-    many=len(x['sz'])>=(3 if x['all']>=4 else 1) or not x['all'];save=x['usual']-x['p'];why=[]
+    many=len(x['sz'])>=(3 if x['all']>=4 else 1) or not x['all'];save=x['usual']-x['p'];why=[];n_=len(x['sz']);x['last']=x['all']>=5 and 1<=n_<=max(2,.35*x['all'])
     if x['cat']=='watch':
       r=watch_pick(x)
       if not r: continue
@@ -55,15 +57,18 @@ def picks(items,known):
         m=62+(x['cond']-9)*10+(14 if q.get('sole') or re.search('skecher',t,re.I) else 0)+(8 if x['p']<=2000 else 0)
         why=[WALK.search(t)[0].title()+', a world maker','used, condition %d/10'%x['cond']]
       else:
-        if x['h'] not in SHOE_SHOPS or not many: continue
+        if x['h'] not in SHOE_SHOPS or not many and not(x['last'] and (world or q.get('leather'))): continue      # the last sizes of a good shoe are often the best price of all
         if x['h'] in('www.urbansole.com.pk','www.ndure.com','www.julke.pk') and not(q.get('leather') or len(q.get('sole',[]))>=2): continue
         if x['h']=='paylessfactoryoutlet.com':      # its sneakers are mostly copies; its leather office shoes are the find, judged against other shops and not its own "before" price
           c=1-x['p']/lshoe if lshoe else 0
           if not q.get('leather') or q.get('synth') or q.get('open') or c<.2 or x['p']<3500 or not re.search(r'loafer|oxford|formal|dress|derby|brogue|lace|boot|office|moc|leather shoe|penny|tassel',t,re.I): continue
           x['below']=c;x['top']=round(min(92,60+50*c+3*len(q.get('sole',[]))+(4 if re.search('full[- ]grain',q.get('grain') or '',re.I) else 0)));x['why']=['real leather, says the shop',f'{round(c*100)}% below what other shops ask for leather shoes','brand name not proven'];continue
+        if x['h']=='gomilaintersole.pk' and x['real']<.25:      # ready-made pairs of a maker whose shoes are normally made to order
+          continue
         if x.get('age',0)>(1100 if q.get('leather') else 540): continue
         if q.get('synth') and not world and not q.get('leather'): continue
         if x['usual']<(3000 if x['who']=='kids' else 5000) or x['real']<(.25 if world else .3) or x['p']>25000: continue
+        if x['h']=='jangomall.com' and not q.get('leather') and not WALK.search(t): continue      # plastic fashion shoes at import prices
         m=40+60*min(.6,x['real'])+(16 if world else 0)+(10 if q.get('leather') else 0)+4*len(q.get('sole',[]))-(18 if q.get('open') else 0)      # closed shoes first: they are worn all day
         if world: why.append(('Hush Puppies' if x['h']=='www.hushpuppies.com.pk' else WORLD.search(t)[0].title())+', a world maker')
       if q.get('leather'): why.append('real leather, says the shop')
@@ -72,14 +77,15 @@ def picks(items,known):
       if NOTECH.search(t) or not MAKERS.search(t) or x['cat'] in('case','gadget'): continue
       if x['h']=='www.daraz.pk' and not x.get('mall'): continue
       near=x['alt'] is not None and x['real']>=.08
-      if not near and x['real']<.18 or save<600: continue
+      proven=near or x.get('seen') and x['real']>=.12 or x['drop']>=.1
+      if not proven or save<600: continue      # a shop's own crossed-out price proves nothing for electronics
       if x['stars'] <4.2 if x.get('stars') and x.get('reviews',0)>=5 else False: continue
-      m=45+60*min(.6,x['real'])+(20 if near else 0)+(8 if x.get('reviews',0)>=20 else 0)+min(8,save/2500);why=[MAKERS.search(t)[0].title()+', a known maker']+(['cheaper than the next shop today'] if near else [])
+      m=45+60*min(.6,x['real'])+(20 if near else 0)+(8 if x.get('reviews',0)>=20 else 0)+min(8,save/2500);why=[MAKERS.search(t)[0].title()+', a known maker']+(['cheaper than the next shop today'] if near else ['below the price we saw before'])
     elif x['who']=='home':
       if not BED.search(t) or x['h'] not in CLOTH_SHOPS or x['real']<.35 or x['usual']<5000: continue
       m=40+60*min(.6,x['real']);why=['bedding from a known mill']
     elif x['cat'] in('winter','eastern','unstitched','tops','bottoms') and x['who'] in('men','women','kids'):
-      if x['h'] not in CLOTH_SHOPS or NOCLOTH.search(t) or not many or x.get('age',0)>400: continue      # last year's fashion
+      if x['h'] not in CLOTH_SHOPS or NOCLOTH.search(t) or not many and not(x['last'] and x['real']>=.4) or x.get('age',0)>400: continue      # last year's fashion
       # A better-than-ordinary item of its kind, now at an ordinary price or less.
       if cls<.5 or x['real']<.3 or save<(600 if x['who']=='kids' else 900): continue
       m=36+60*min(.6,x['real'])+22*(cls-.5)*2*.5+(6 if q.get('cloth') and q['cloth'] not in('fleece',) else 0)+(4 if x['cat']=='winter' else 0);why=[f'usually costs more than {round(cls*100)}% of its kind']+([q['cloth']] if q.get('cloth') else [])
@@ -132,7 +138,7 @@ def reference(title,h):
     return 'watch '+n
 def watch_pick(x):
   m=FINE.search(x['t'])
-  if not m: return
+  if not m or x['h'] not in WATCH_SHOPS and x['p']>=35000: return      # dear watches only from watch dealers
   near=x['alt'] is not None and x['real']>=.07;save=x['usual']-x['p']
   if not near and x['real']<.1 or save<1500: return
   if x['p']>(1500000 if re.search('omega',m[0],re.I) else 400000): return
@@ -149,7 +155,7 @@ def leather(p,h):
   if own and re.search(r'\bcustom\b|payment|instal?ment|embroidery|deposit|add[- ]on|\bpatch|x ?\d+\b|sample|swatch|gift|bundle|optical|glasses|canvas',t,re.I): return '','skip'
   body=re.sub('<[^>]+>|&nbsp;',' ',p.get('body_html') or '')
   k=lkind(t) or lkind(ty)
-  if not own and h not in('www.hushpuppies.com.pk','breakout.com.pk'): return None
+  if not own and h not in('www.hushpuppies.com.pk','breakout.com.pk') or h=='breakout.com.pk' and not PLAIN.search(t+' '+body): return None
   if not k or re.search(r'shoes?|boots?|loafers?|sneakers?|sandals?|gloves?|hat\b',t+' '+ty,re.I): return None
   if h=='www.julke.pk' and k=='jacket': return None
   if FAKE.search(t+' '+body) or not (GOODS.search(t+' '+body) or own and re.search(r'leather|suede|shearling|cowhide|sheepskin',t+' '+ty+' '+body,re.I)): return None
@@ -169,50 +175,50 @@ def leather_pick(x,market):
   if not m or x['p']>45000 or x['all']>=4 and len(x['sz'])<3 and k=='jacket': return
   c=1-x['p']/m
   if not (c>=.2 or x['real']>=.2 and c>=-.05): return
-  g=(x.get('about') or {}).get('grain')
-  return min(100,round(62+45*min(.5,max(c,0))+45*min(.5,x['real'])+(5 if g else 0)-(12 if k in('belt','wallet') else 0))),['real leather, says the shop']+([f'{round(c*100)}% below the usual price of a leather {k}'] if c>=.1 else [])+([g] if g else [])
+  g=(x.get('about') or {}).get('grain');soft=g=='soft sheep leather' and k in('backpack','office bag','travel bag')      # thin for a heavy load
+  return min(100,round(62+45*min(.5,max(c,0))+45*min(.5,x['real'])+(5 if g else 0)-(12 if k in('belt','wallet') else 0)-(12 if soft else 0))),['real leather, says the shop']+([f'{round(c*100)}% below the usual price of a leather {k}'] if c>=.1 else [])+(['soft sheep leather: not for heavy loads'] if soft else [g] if g else [])
 def leftover_pick(x):
   """Export leftovers are bought for the make, so: warm, knitted or denim pieces without faults, at less than half of what the big brands ask."""
   t=x['t']
   if x['cat'] not in('winter','bottoms') or not re.search(r'jacket|coat|puffer|sweater|cardigan|jeans|denim|\bknit',t,re.I) or re.search(r'fault|printed|activewear|fleece|cap\b',t,re.I): return
+  if (x.get('about') or {}).get('plastic') and not re.search('puffer|jacket|coat',t,re.I): return
   c=x.get('below')
   if c is None or c<.3 or x['p']<1200: return
   return min(100,round(58+50*min(.6,c)+(4 if len(x['sz'])>=3 else 0))),['export leftover, made for a foreign brand',f"{round(c*100)}% below what big brands ask for the same kind"]
 
+def f_used(x): return x.get('f')=='used'
 def best(items,shown,today,n=15):
   """The few finds of the day. Each needs proof that the price is unusual, not only a sale sign; no shop or kind may fill the list, and what was shown for days makes room."""
   L=[]
   for x in items:
     x['best']=0
     if x['top']<78: continue
-    q=x.get('about') or {};w=x['why'];save=x['usual']-x['p'];s=x['top'];f=x.get('f');c=x['cat']
+    if f_used(x) or x['h']=='jangomall.com' or x['cat'] in('kitchen','appliance') or x['cat']=='watch' and (x['h'] not in WATCH_SHOPS or re.search(r'\b[ML]TP-?(?:V|1[0-3])',x['t'])): continue      # used pairs, washing machines and the simplest watches are not finds
+    q=x.get('about') or {};w=x['why'];full="normal price" if x.get('seen') else "shop's own full price";save=x['usual']-x['p'];s=x['top'];f=x.get('f');c=x['cat']
     if x['drop']>=.15: s+=25;proof=f"price fell {round(x['drop']*100)}% in the last days"
     elif x['alt'] and x['real']>=.12: s+=12+40*min(.3,x['real']);proof=f"Rs {save:,} less than the next shop"
     elif c=='leather':
-      if lkind(x['t']) in('belt','wallet') or not x['real']>=.19: continue
-      s+=8+20*x['real'];proof=f"Rs {save:,} below its normal price"
+      if lkind(x['t']) in('belt','wallet') or not x['real']>=.19 or (q.get('grain')=='soft sheep leather' and lkind(x['t'])!='jacket'): continue
+      s+=8+20*x['real'];proof=f"Rs {save:,} below the {full}"
     elif f=='leftover':
       if (x.get('below') or 0)<.5: continue
       s+=4;proof='export piece at less than half of big-brand prices'
-    elif f=='used':
-      if x['cond']<9 or x['p']>2000 or not (q.get('sole') or re.search('skecher|new balance|asics|hoka|brooks',x['t'],re.I)): continue
-      s+=4;proof='a famous comfort shoe for the price of a slipper'
     elif x['h']=='paylessfactoryoutlet.com':
       if x.get('below',0)<.35: continue
       s+=2;proof=f"{round(x['below']*100)}% below what other shops ask for leather shoes"
     elif c=='shoes':
-      if x['real']<.38 or q.get('open') or not(q.get('leather') or len(q.get('sole',[]))>=2): continue
-      s+=6;proof=f"Rs {save:,} below its normal price"
-    elif c=='watch' and x['real']>=.25: s+=4;proof=f"about Rs {save:,} below its normal price"
-    elif x['who']=='tech' and x['real']>=.4 and save>=2500 and (x.get('stars') or 5)>=4.3: s+=2;proof=f"about Rs {save:,} below its normal price"
-    elif c in('winter','eastern') and x['real']>=.4 and save>=2500 and x.get('age',999)<300: proof=f"Rs {save:,} below its normal price"
+      if x['real']<.38 or q.get('open') or x['last'] or not(q.get('leather') or len(q.get('sole',[]))>=2 or WALK.search(x['t'])): continue
+      s+=6+(10 if re.search('skechers',x['t'],re.I) else 0)+(12 if q.get('office') and x['who']=='men' else 0)+(6 if x['p']<=15000 else 0);proof=f"Rs {save:,} below the {full}"
+    elif c=='watch' and x['real']>=.25: s+=4;proof=f"about Rs {save:,} below the {full}"
+    elif x['who']=='tech' and x['real']>=.4 and save>=2500 and (x.get('stars') or 5)>=4.3: s+=2;proof=f"about Rs {save:,} below the {full}"
+    elif c in('winter','eastern') and x['real']>=.4 and save>=2500 and x.get('age',999)<300: proof=f"Rs {save:,} below the {full}"
     else: continue
     days=today-shown.get(x['k'],today);L.append((s-6*max(0,days-2),x,proof))
   C={};out=[];limit=lambda k,m:C.get(k,0)<m
   for s,x,proof in sorted(L,key=lambda z:-z[0]):
-    kind=(x['who'],x['cat'],x.get('f')=='used',lkind(x['t']) if x['cat']=='leather' else '');a,b,c=('h',x['h']),('k',kind),('c',x['cat'])
-    if len(out)>=n or not(limit(a,2) and limit(b,1 if x['who']=='tech' else 2) and limit(c,5)): continue
-    for k in(a,b,c): C[k]=C.get(k,0)+1
+    kind=(x['who'],x['cat'],x.get('f')=='used',lkind(x['t']) if x['cat']=='leather' else '');a,b,c=('h',x['h'],x['who']),('k',kind),('c',x['cat'])
+    if len(out)>=n or not(limit(a,1) and limit(('s',x['h']),2) and limit(b,1 if x['who']=='tech' else 3 if x['cat']=='shoes' else 2) and limit(c,4)): continue
+    for k in(a,b,c,('s',x['h'])): C[k]=C.get(k,0)+1
     x['best']=len(out)+1;x['proof']=proof;out.append(x)
   now={x['k'] for x in out}
   for k in list(shown):

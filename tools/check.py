@@ -13,7 +13,7 @@ BRANDS={'outfitters.com.pk':('Outfitters',''),'breakout.com.pk':('Breakout',''),
  'www.daraz.pk':('Daraz','tech'),'priceoye.pk':('PriceOye','tech'),**{h:(n,'tech') for h,n in shops.SHOPIFY.items()},
  'www.calza.com.pk':('Calza',''),'www.urbansole.com.pk':('Urbansole',''),'jangomall.com':('Jango Mall',''),'eminent.pk':('Eminent',''),'chasevalue.pk':('Chase Value',''),
  'www.exportleftovers.com':('Export Leftovers',''),'swag-kicks.com':('Swag Kicks',''),
- 'idreesleather.com':('Idrees Leather','men'),'kordovanleather.com':('Kordovan','men'),'www.thejacketmaker.pk':('The Jacket Maker','men'),'www.houseofleather.pk':('House of Leather','men'),'hussainleathers.store':('Hussain Leathers','men'),'www.julke.pk':('Julke','women'),'paylessfactoryoutlet.com':('Payless Factory Outlet','men'),
+ 'idreesleather.com':('Idrees Leather','men'),'kordovanleather.com':('Kordovan','men'),'www.thejacketmaker.pk':('The Jacket Maker','men'),'www.houseofleather.pk':('House of Leather','men'),'hussainleathers.store':('Hussain Leathers','men'),'www.julke.pk':('Julke','women'),'paylessfactoryoutlet.com':('Payless Factory Outlet','men'),'stepabove.pk':('Step Above',None),'gomilaintersole.pk':('Gomila Intersole','men'),
  'timeporium.com':('Timeporium',''),'nizamwatch.com':('Nizam Watch House',''),'shopows.pk':('OWS',''),'ecasiocentre.pk':('ECasio Centre',''),'watchclubpakistan.pk':('Watch Club Pakistan','')}
 HIDDEN={'www.exportleftovers.com':'leftover','swag-kicks.com':'used'}      # sellers without the usual brand premium
 CLEAR=re.compile(r'clearance|closing (down|sale)|final sale|last pieces?',re.I)
@@ -25,7 +25,7 @@ def copy(p):
 NOTYET=re.compile(r'pre-?order|sold ?out|coming soon|out of stock|notify me',re.I)
 CLOSING=re.compile(r'(store|shop|business|brand|we are|we.re) (is |are )?(closing|shutting) (down|sale|forever)|closing[- ]down|going out of business|winding up|closure sale',re.I)
 FOREIGN=re.compile(r'\b(ecco|clarks|stacy ?adams|hoka|skechers?|nike|adidas|puma|new balance|reebok|jordan|asics|under armou?r|converse|vans|crocs|yeezy|gucci|balenciaga)\b',re.I)
-GENUINE=('swag-kicks.com','www.bata.com.pk','www.hushpuppies.com.pk')      # elsewhere a new pair of these for a few thousand rupees is a copy
+GENUINE=('stepabove.pk','swag-kicks.com','www.bata.com.pk','www.hushpuppies.com.pk')      # elsewhere a new pair of these for a few thousand rupees is a copy
 SOFT=re.compile(r'memory foam|memory impression|ortholite|arch ?(?:fit|support)|go ?walk|slip-?ins|fresh foam|shock absor|\bbounce',re.I);PAD=re.compile(r'cushion(?:ed|ing)|padded insole|soft insole|soft footbed|cushiony',re.I)
 def comfort(t):
   """Shoes the shop itself describes with a real comfort feature; the bare word "comfort" is on everything."""
@@ -132,6 +132,13 @@ def read(h,P,old):
     who,cat=sort_out(p,h)
     if cat=='skip' or cat=='wear' and re.search(r'charg|cable|strap|protector|\bcase\b',p['title'],re.I) or cat=='wear' and not quality.SMART.search(p['title']) and h not in shops.OWN_BRAND: continue      # no-name smart watches are scrap
     if copy(p) or h=='jangomall.com' and p.get('vendor') in fakers: continue
+    if h=='stepabove.pk':      # an authorised Skechers dealer, by its own word; its titles leave the maker out
+      if p.get('product_type') in('Bags','Socks','Caps','Shoe Care'): continue
+      cat='shoes';p={**p,'title':p['title'] if re.search('skechers',p['title'],re.I) else 'Skechers '+p['title']}
+    if h=='gomilaintersole.pk':      # made-to-order pairs are no deal, and the single pairs without a description cannot be judged
+      tags=' '.join(p['tags'])
+      if not was and not re.search(r'\brtw\b',tags,re.I) or not p.get('body_html'): continue
+      cat='shoes'
     X={}
     if h=='www.julke.pk' and cat=='other' and p['product_type']=='Comfort': cat='shoes'
     if cat=='other' and h in('www.bata.com.pk','www.hushpuppies.com.pk','jangomall.com') and re.search(r'shoe|footwear|sneaker|skecher|go walk',(p['title']+p['product_type']+' '.join(p['tags'])).lower()): cat='shoes'
@@ -153,10 +160,13 @@ def read(h,P,old):
     at=next((i for i,o in enumerate(p['options']) if 'size' in o['name'].lower()),None)
     size=lambda V:list(dict.fromkeys(str(x[f'option{at+1}']) for x in V if x[f'option{at+1}']!='Default Title')) if at is not None else []
     cheap=[x for x in A if float(x['price'])==float(v['price'])]
-    items.append(dict(k=k,h=h,t=('Casio ' if h=='ecasiocentre.pk' and 'casio' not in p['title'].lower() else '')+re.sub(r'\s+',' ',html.unescape(p['title'])).strip()+(' '+p['product_type'].strip() if cat=='leather' and not quality.lkind(p['title']) else ''),u=p['handle'],img=p['images'][0]['src'],who=who,cat=cat,p=price,was=was,sz=size(cheap),all=len(size(V)),H=H,same=quality.reference(p['title'],h) if cat=='watch' else shops.same(p['title'],cat) if who=='tech' else None,**{q:p[q] for q in('url','stars','reviews','sold','mall','seller') if p.get(q)},**X))
+    vol=re.compile(r'\b\d+ ?[GT]B\b',re.I);caps=len({x['price'] for x in V})>1 and vol.search(v.get('title') or '')      # several storage sizes in one listing: name the one this price is for
+    items.append(dict(k=k,h=h,t=('Casio ' if h=='ecasiocentre.pk' and 'casio' not in p['title'].lower() else '')+re.sub(r'\s+',' ',html.unescape(p['title'])).strip()+(' '+p['product_type'].strip() if cat=='leather' and not quality.lkind(p['title']) else ''),u=p['handle'],img=p['images'][0]['src'],who=who,cat=cat,p=price,was=was,sz=[('US ' if h=='stepabove.pk' else '')+z for z in size(cheap) if z.lower() not in('without','none','n/a')],all=len(size(V)),H=H,same=quality.reference(p['title'],h) if cat=='watch' else None if caps else shops.same(p['title'],cat) if who=='tech' else None,**{q:p[q] for q in('url','stars','reviews','sold','mall','seller') if p.get(q)},**X))
+    if caps: items[-1]['t']+=f' ({caps[0]} for this price)'
     if X.get('one'): items[-1]['sz']=X['one']
     if p.get('created_at'): items[-1]['age']=max(0,TODAY-int(calendar.timegm(time.strptime(p['created_at'][:10],'%Y-%m-%d'))//86400))
-    items[-1]['about']=quality.about(p) if 'body_html' in p else {}
+    items[-1]['about']=quality.about(p,h) if 'body_html' in p else {}
+    if p.get('tags') and h=='gomilaintersole.pk': items[-1]['rtw']=bool(re.search(r'\brtw\b',' '.join(p['tags']),re.I))
   return items,mem
 
 def judge(items):
@@ -183,6 +193,7 @@ def judge(items):
     # A maker whose own shop always sells far below its tags does so everywhere; so does a single seller on Daraz.
     for r,h in() if x['who']!='tech' else (('zero','zerolifestyle.co'),('audionic|dany','www.audionic.co'),('ronin','ronin.pk')):
       if h in habit and re.search(rf'\b({r})\b',x['t'].lower()): c=max(c,habit[h][1])
+    if x['h']=='gomilaintersole.pk': return 0      # only its reduced and ready-made pairs are read, so its habit cannot be measured
     if x['h']=='jangomall.com': c=max(c,.55)            # its crossed-out prices are import prices nobody pays
     own=sellers.get(x.get('seller'),[])
     return max(c,statistics.median(own)) if len(own)>=5 else c
@@ -295,7 +306,7 @@ def main():
     status[h]['kept']=status[h].pop('_',0)
   keep.sort(key=lambda x:-x['score'])
   hs=list(BRANDS)
-  D=[dict(i=x['k'],b=hs.index(x['h']),t=x['t'][:90],u=x['u'],g=x['img'].split('?')[0],w=x['who'],c=x['cat'],p=x['p'],o=x['was'],n=x['usual'],r=round(x['real'],2),q=None if x['cheaper'] is None or x['alt'] else round(x['cheaper'],2),z=x['sz'][:14],a=x['all'],s=round(x['score']),**({'d':round(x['drop'],2)} if x['drop'] else {}),**({'T':x['top'],'W':x['why']} if x['top'] else {}),**({'B':x['best'],'P':x['proof']} if x['best'] else {}),**({'v':1} if x['seen'] else {}),**({'f':x['f']} if x.get('f') else {}),**({'y':1} if x.get('comf') else {}),**({'e':x['cond']} if x.get('cond') else {}),**({'l':1} if x['low'] else {}),**({'k':[x['alt']['p'],hs.index(x['alt']['h']),x['shops'],x['alt'].get('url') or 'https://'+x['alt']['h']+'/products/'+x['alt']['u']]} if x['alt'] else {}),**({'L':x['url']} if x.get('url') else {}),**({'m':[x['stars'],x['reviews'],x.get('sold',''),int(bool(x.get('mall'))),x.get('seller','')]} if x.get('stars') else {}),**({'h2':round(x['habit'],2)} if x['who']=='tech' else {})) for x in keep]
+  D=[dict(i=x['k'],b=hs.index(x['h']),t=x['t'][:90],u=x['u'],g=x['img'].split('?')[0],w=x['who'],c=x['cat'],p=x['p'],o=x['was'],n=x['usual'],r=round(x['real'],2),q=None if x['cheaper'] is None or x['alt'] else round(x['cheaper'],2),z=x['sz'][:14],a=x['all'],s=round(x['score']),**({'d':round(x['drop'],2)} if x['drop'] else {}),**({'T':x['top'],'W':x['why']} if x['top'] else {}),**({'B':x['best'],'P':x['proof']} if x['best'] else {}),**({'v':1} if x['seen'] else {}),**({'f':x['f']} if x.get('f') else {}),**({'y':1} if x.get('comf') else {}),**({'j':1} if x.get('last') else {}),**({'e':x['cond']} if x.get('cond') else {}),**({'l':1} if x['low'] else {}),**({'k':[x['alt']['p'],hs.index(x['alt']['h']),x['shops'],x['alt'].get('url') or 'https://'+x['alt']['h']+'/products/'+x['alt']['u']]} if x['alt'] else {}),**({'L':x['url']} if x.get('url') else {}),**({'m':[x['stars'],x['reviews'],x.get('sold',''),int(bool(x.get('mall'))),x.get('seller','')]} if x.get('stars') else {}),**({'h2':round(x['habit'],2)} if x['who']=='tech' else {})) for x in keep]
   # A shop that could not be read keeps its last good prices for half a day (longer, and things have sold out), marked with their age.
   if prev:
     ph=[b['host'] for b in prev['brands']]

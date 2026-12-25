@@ -55,7 +55,8 @@ def top(*L):
 ok('leather office shoe is a pick',top(K('www.hushpuppies.com.pk',1,'Men Oxford Shoes',5399,8999,body='real leather, cushioned'))[0]>=90)
 ok('cheap slipper, cap, cushion are never picks',top(K('stylo.pk',1,'Women Formal Slipper',999,3160),K('chasevalue.pk',2,"Men's P-Cap",199,499),K('www.gulahmedshop.com',3,'Velvet Cushion Cover',708,1416),K('www.calza.com.pk',4,'Men Sneakers Shoes',1889,6000))==[0]*4)
 ok('synthetic no-name shoe is no pick',top(K('www.urbansole.com.pk',1,'Men Shoes X',3000,8000,body='synthetic upper, cushioned, padded insole'))==[0])
-ok('one size left is no pick',top(K('www.hushpuppies.com.pk',1,'Men Oxford Shoes',5399,8999))[0]>0 and top([dict(K('www.hushpuppies.com.pk',1,'Men Oxford Shoes',5399,8999)[0],sz=['44'])])==[0])
+ok('last size of a good leather shoe is a pick',top([dict(K('www.hushpuppies.com.pk',1,'Men Oxford Shoes',5399,8999,body='real leather')[0],sz=['44'],all=6)])[0]>0)
+ok('last size of a plain shoe is not',top([dict(K('www.urbansole.com.pk',1,'Men Shoes X',3000,8000,body='cushioned, padded insole')[0],sz=['44'],all=6)])==[0])
 ok('Bata Skechers count as shoes',K('www.bata.com.pk',1,'Skechers - Men',16999,33999,['Skechers'])[0]['cat']=='shoes' and top(K('www.bata.com.pk',1,'Skechers - Men',16999,33999,['Skechers']))[0]>=78)
 
 def W(h,t,pr,was,i=1): r=K(h,i,t,pr,was,sizes=('Default Title',)); return r[0] if r else None
@@ -93,6 +94,15 @@ ok('a shop saying "not a replica" is believed, "replica" is thrown out',not c.co
 def Y(k,top,**w): return dict(dict(k=k,h='h'+k,t='Thing '+k,cat='winter',who='men',top=top,usual=9000,p=5000,real=.44,drop=0,alt=None,why=[],age=50,about={}),**w)
 b=q.best([Y('a',95),Y('b',70),Y('c',90,real=.2),Y('d',85,drop=.3)],{},100)
 ok('today’s best needs quality and proof',[x['k'] for x in b]==['d','a'])
-ok('no shop fills today’s best',len(q.best([Y(str(i),90,h='one') for i in range(9)],{},100))==2)
+ok('no shop fills today’s best',len(q.best([Y(str(i),90,h='one') for i in range(9)],{},100))==1)
 sh_={'a':90};b=q.best([Y('a',90),Y('n',89)],sh_,100);ok('old finds make room for new ones',b[0]['k']=='n')
 old=K('www.gulahmedshop.com',1,'Men Wool Coat',4000,9000);old[0]['age']=700;ok('last year’s fashion is no pick',top(old)==[0])
+
+ok('a fashion shop’s suede is a look, not leather',not q.about(dict(title='PLEATED SUEDE TOTE BAG',body_html='soft suede finish'),'breakout.com.pk')['leather'] and q.about(dict(title='Loafers',body_html='genuine leather upper'),'breakout.com.pk')['leather'])
+ok('"wear it with denim" makes no denim T-shirt',q.about(dict(title='Men T Shirt',body_html='Pair it with denim.'))['cloth']!='denim')
+ok('dear watches only from watch dealers',q.watch_pick(dict(h='telemart.pk',t='Tissot PRX Watch',p=89999,usual=105000,real=.14,alt={},about={})) is None and q.watch_pick(dict(h='timeporium.com',t='Tissot PRX Watch',p=89999,usual=105000,real=.14,alt={},about={})) is not None)
+SA=K('stepabove.pk',1,'Go Walk 6',13628,27256,['gender:men','tech:go-walk'],body='original Skechers')
+ok('Skechers dealer: maker named, men, sizes marked US',SA[0]['t']=='Skechers Go Walk 6' and SA[0]['who']=='men' and SA[0]['cat']=='shoes' and all(z.startswith('US ') for z in SA[0]['sz']) and top(SA)[0]>=80)
+ok('made-to-order shoes are left out',K('gomilaintersole.pk',1,"Kabe - Men's Tan Calf Leather Oxford Shoe",26500,0,['Made to order'],body='calf leather')==[])
+ub=dict(h='h',who='men',f='used',t='Skechers');ok('used pairs stay out of today’s best',q.best([Y('u',99,f='used',cat='shoes')],{},100)==[])
+tk=K('telemart.pk',1,'SanDisk Ultra Flair USB Flash Drive',2499,8000);ok('a crossed-out price alone is no proof for electronics',top(tk) in([0],[]))
