@@ -1,1 +1,21 @@
-{"who": [], "categories": [], "max_price": 100000, "min_score": 88}
+{
+ "groups": [
+  "men",
+  "women",
+  "kids",
+  "tech"
+ ],
+ "max_price": {
+  "men": 20000,
+  "women": 20000,
+  "kids": 8000,
+  "tech": 100000
+ },
+ "min_score": {
+  "men": 82,
+  "women": 88,
+  "kids": 88,
+  "tech": 78
+ },
+ "comfort_score": 78
+}

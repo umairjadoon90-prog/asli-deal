@@ -2,8 +2,8 @@
 Only pages each shop's robots.txt leaves open are read. Shops that put up a robot check are left alone."""
 import gzip,html,json,re,time,urllib.request
 from concurrent.futures import ThreadPoolExecutor
-SHOPIFY={'telemart.pk':'Telemart','alfatah.pk':'Al-Fatah','www.audionic.co':'Audionic','ronin.pk':'Ronin','zerolifestyle.co':'Zero Lifestyle'}
-OWN_BRAND=('www.audionic.co','ronin.pk','zerolifestyle.co')
+SHOPIFY={'telemart.pk':'Telemart','alfatah.pk':'Al-Fatah','www.audionic.co':'Audionic','ronin.pk':'Ronin','zerolifestyle.co':'Zero Lifestyle','xiaomisale.com':'XiaomiSale'}
+OWN_BRAND=('www.audionic.co','ronin.pk','zerolifestyle.co','xiaomisale.com')
 DARAZ={'smartphones':'phone','featurephones':'phone','tablets':'laptop','laptops':'laptop','wireless-earbuds':'audio','headphones-headsets':'audio','portable-speakers':'audio','smart-watches':'wear','mobile-power-banks':'power','phone-tablet-chargers':'power',
  'televisions':'tv','led-tvs':'tv','refrigerators':'appliance','washing-machines':'appliance','air-conditioners':'appliance','water-dispensers':'appliance','heaters':'appliance','fans':'appliance','vacuum-cleaners':'appliance','microwaves':'kitchen','blenders':'kitchen','juicers':'kitchen',
  'hair-dryers':'care','gaming-consoles':'pc','mouse':'pc','monitors':'pc','computer-graphic-cards':'pc','external-hard-drives':'pc','memory-cards':'pc','routers':'pc','security-surveillance':'camera','drones':'camera'}
@@ -11,8 +11,8 @@ PRICEOYE={'mobiles':('phone',5),'wireless-earbuds':('audio',5),'smart-watches':(
 W=lambda s:re.compile(r'(?<![a-z0-9])(?:'+s+r')(?![a-z])')
 NOT=W(r"toys?|dolls?|condoms?|delay|viga|diapers?|serum|cream|shampoo|perfumes?|lipsticks?|mascara|books?|stencil|zipp?ers?|pillows?|dress|thobes?|plush|puzzle|costume|organi[sz]ers?|kids|baby|safes?|faucets?|sinks?|desks?|chairs?|analog|chronograph|air fresheners?|seat covers?|refill|sticker|tyres?|used|refurbished|intimate|lunch|mugs?|thermos|flasks?|games?(?! ?(controller|pad))|jurassic|edition|steel stand|tables?|soap|razors?|eyelash|wall clock|nail|quartz|men'?s watch|ladies watch|drill|cotton|whistling|bamboo|stevia|dish ?wash(er)?|sculpture|lava|cuticle|jumpsuit")
 KIND=[(k,W(v)) for k,v in [
- ('case',r"(back |flip |phone |mobile )?(cases?|covers?|pouch)|(screen )?protectors?|straps?|tempered|holders?|car mounts?|selfie sticks?|tripods?|laptop bags?|backpacks?|sleeves?|skins?"),
- ('wear',r"smart ?watch(es)?|(fitness|smart) (band|ring|tracker)s?|smart rings?"),
+ ('case',r"(back |flip |phone |mobile )?(cases?|covers?|pouch)|(screen )?protectors?|straps?|tempered|holders?|car mounts?|selfie sticks?|tripods?|laptop bags?|backpacks?|sleeves?|skins?|(running )?clips?"),
+ ('wear',r"smart ?watch(es)?|(redmi|mi|xiaomi|galaxy|amazfit) (watch|band)( \w+)?|(fitness|smart) (band|ring|tracker)s?|smart rings?"),
  ('kitchen',r"air ?fryers?|microwaves?|ovens?|blenders?|grinders?|juicers?|choppers?|toasters?|kettles?|(coffee|sandwich|roti|waffle) (maker|machine)s?|food processors?|mixers?|hobs?|hoods?|cooking ranges?|cookers?|hot ?plates?|air ?wraps?(?! )"),
  ('care',r"hair (dryers?|straighteners?|curlers?|styler|styling)|trimmers?|shavers?|epilators?|clippers?|tooth ?brush(es)?|massagers?|blood pressure|glucose monitor|thermometers?|air wrap"),
  ('appliance',r"refrigerators?|fridges?|freezers?|washing machines?|washers?|dryers?|air conditioners?|inverter ac|(split|portable) ac|ac(?!/)|water (dispensers?|heaters?)|dispensers?|geysers?|heaters?|fans?|air (coolers?|purifiers?)|vacuums?( cleaners?)?|irons?|steamers?|insect killers?|solar|inverters?|ups"),
