@@ -1,0 +1,229 @@
+ASLI DEAL: REPORT FOR REVIEW (26 December 2026, 21:07 Pakistan time)
+
+WHAT IT IS
+A free, private web app that finds good things at unusually low prices in Pakistani online shops. It reads public price lists every 3 hours. It sells nothing and buys nothing.
+
+HOW IT CHOOSES
+1. The "before" price of a shop is not trusted. The real discount is the price against the shop's usual discount level, against another shop with the same model number (electronics count only with such proof), or, after 14 days of watching, against the remembered usual price. Price memory began on 25 December 2026.
+2. Top picks need a good maker or material first: known shoe makers or real leather with several sizes left; watchmakers such as Seiko, Citizen, Casio, Orient, Tissot; real leather goods priced against the middle price of six leather shops; known electronics makers; last sizes of good shoes; brand clothes that normally cost more than half of their kind and are at least 30% off.
+3. Thrown out: goods the shop itself calls a replica, no-name watches, sold-out and pre-order goods, clothes older than about 13 months, ordinary shoes older than 18 months, export pieces with faults.
+4. "Today's best" is at most 15 finds, at most 2 for each shop, and each has a stated reason. "Below the shop's own full price" means just that: the shop's claim, not yet proven by our price memory. What was shown for days makes room.
+5. Used shoes only at condition 9 or 10 out of 10, as rated by the shop, in a group of their own and never in "Today's best".
+
+LIMITS
+Only public websites with a readable price list. No Facebook, Instagram, WhatsApp or OLX, no log-in, no getting around blocks. Running it must stay free. Authenticity is what the shop says; it cannot be proven from a price list.
+
+SHOPS READ (46)
+Outfitters, Breakout, Engine, Gul Ahmed, J., Almirah, Alkaram, Bonanza Satrangi, Nishat Linen, Beechtree, Ethnic, Limelight, Bata, Servis, Ndure, Stylo, Hush Puppies, Daraz, PriceOye, Telemart, Al-Fatah, Audionic, Ronin, Zero Lifestyle, XiaomiSale, Calza, Urbansole, Jango Mall, Eminent, Chase Value, Export Leftovers, Swag Kicks, Idrees Leather, Kordovan, The Jacket Maker, House of Leather, Hussain Leathers, Julke, Payless Factory Outlet, Step Above, Gomila Intersole, Timeporium, Nizam Watch House, OWS, ECasio Centre, Watch Club Pakistan
+
+TODAY'S BEST
+- Skechers Relven | Step Above | Rs 12,460 | usual price, estimated Rs 24,919 | sizes US 7.5, US 8, US 9.5, US 10, US 10.5, US 9, US 11, US 12 | Rs 12,459 below the shop's own full price; Skechers, a world maker; cushioned
+- Skechers Go Walk 5 | Step Above | Rs 9,279 | usual price, estimated Rs 18,557 | sizes US 6.5, US 7, US 7.5, US 10 | Rs 9,278 below the shop's own full price; Skechers, a world maker; Go Walk sole; cushioned
+- Seiko SUR419P1 Men's Blue Dial - Sapphire Crystal Watch | Timeporium | Rs 66,600 | next shop asks Rs 87,300 | Rs 20,700 less than the next shop; Seiko, a real watchmaker; cheaper than the next dealer today; sapphire glass; 100 m water resistant
+- Ionic Black Leather Jacket | The Jacket Maker | Rs 19,200 | usual price, estimated Rs 48,000 | sizes XS (US 34), S (US 36-38), M (US 40), L (US 42-44), XL (US 46), 2XL (US 48-50), 3XL (US 52), 4XL (US 54-56) | Rs 28,800 below the shop's own full price; real leather, says the shop; 14% below the usual price of a leather jacket; soft sheep leather
+- Coco Shoulder Bag | Julke | Rs 8,200 | usual price, estimated Rs 16,400 | Rs 8,200 below the shop's own full price; real leather, says the shop; 38% below the usual price of a leather bag
+- Be Rico | Hush Puppies | Rs 5,399 | usual price, estimated Rs 8,999 | sizes 40, 43, 45, 41, 44 | Rs 3,600 below the shop's own full price; Hush Puppies, a world maker; real leather, says the shop; cushioned
+- Maren - Men's Black Crocodile Textured Patent Leather Loafer | Gomila Intersole | Rs 12,500 | usual price, estimated Rs 24,500 | sizes PK 6 | EU 40, PK 7 | EU 41, PK 8 | EU 42, PK 9 | EU 43, PK 10 | EU 44, PK 11 | EU 45 | Rs 12,000 below the shop's own full price; real leather, says the shop
+- Casio HDC-700-1AV | ECasio Centre | Rs 13,795 | next shop asks Rs 17,700 | Rs 3,905 less than the next shop; Casio, a real watchmaker; cheaper than the next dealer today
+- Crazy Horse Leather Laptop Bag | Idrees Leather | Rs 9,800 | usual price, estimated Rs 13,280 | Rs 3,480 below the shop's own full price; real leather, says the shop; 59% below the usual price of a leather office bag
+- JCL Men's LA Baseball Jacket | Export Leftovers | Rs 2,999 | sizes S, M, L, XL | export piece at less than half of big-brand prices; export leftover, made for a foreign brand; 67% below what big brands ask for the same kind
+- QZ Women's Waffle Sleeve Puffer Jacket | Export Leftovers | Rs 4,199 | sizes S, M, L, XL | export piece at less than half of big-brand prices; export leftover, made for a foreign brand; 53% below what big brands ask for the same kind
+- Philips 3000 Series 2100W Hair Dryer (BHD340/10) | PriceOye | Rs 14,149 | next shop asks Rs 17,999 | Rs 3,850 less than the next shop; Philips, a known maker; cheaper than the next shop today
+- Men Mid Length Coat | Engine | Rs 6,000 | usual price, estimated Rs 10,002 | sizes M | Rs 4,002 below the shop's own full price; usually costs more than 85% of its kind; wool
+- 3 PIECE EMBROIDERED PAPER COTTON SUIT (LUXURY PRET) | Beechtree | Rs 7,590 | usual price, estimated Rs 14,691 | sizes 10 | Rs 7,101 below the shop's own full price; usually costs more than 95% of its kind; cotton
+
+TOP PICKS: 762 in all. The strongest of each group:
+
+Men, shoes (200 picks)
+- Skechers Matador | Step Above | Rs 21,197 | usual price, estimated Rs 35,329 | sizes US 7.5, US 8, US 9, US 9.5, US 10, US 11, US 12 | Skechers, a world maker; memory foam; shock-absorbing sole; cushioned
+- Skechers Relven | Step Above | Rs 12,460 | usual price, estimated Rs 24,919 | sizes US 7.5, US 8, US 9.5, US 10, US 10.5, US 9, US 11, US 12 | Rs 12,459 below the shop's own full price; Skechers, a world maker; cushioned
+- Skechers Larken | Step Above | Rs 12,569 | usual price, estimated Rs 25,138 | sizes US 7.5, US 8, US 9, US 9.5, US 10, US 10.5, US 11, US 12 | Skechers, a world maker; cushioned
+- Skechers Men Usa | Step Above | Rs 12,569 | usual price, estimated Rs 25,138 | sizes US 7.5, US 8, US 9, US 9.5, US 10, US 10.5, US 11, US 12 | Skechers, a world maker; cushioned
+- Skechers Monza | Step Above | Rs 13,036 | usual price, estimated Rs 26,072 | sizes US 12 | Skechers, a world maker; memory foam; cushioned
+- Skechers Pelego | Step Above | Rs 13,117 | usual price, estimated Rs 26,234 | sizes US 8, US 9.5, US 10, US 10.5, US 7.5, US 9, US 11, US 12 | Skechers, a world maker; cushioned
+- Skechers Bregman | Step Above | Rs 15,408 | usual price, estimated Rs 30,816 | sizes US 7.5, US 8, US 9, US 9.5, US 10, US 10.5, US 11, US 12 | Skechers, a world maker; cushioned
+- Skechers Bregman | Step Above | Rs 15,251 | usual price, estimated Rs 30,501 | sizes US 7.5, US 9.5, US 10, US 10.5, US 12, US 13, US 8, US 9 | Skechers, a world maker; cushioned
+
+Women, shoes (143 picks)
+- Skechers Go Walk Arch Fit | Step Above | Rs 13,594 | usual price, estimated Rs 27,188 | sizes US 7, US 9, US 9.5, US 10, US 10.5, US 11 | Skechers, a world maker; arch support; Go Walk sole
+- Skechers Go Walk 5 | Step Above | Rs 9,279 | usual price, estimated Rs 18,557 | sizes US 6.5, US 7, US 7.5, US 10 | Rs 9,278 below the shop's own full price; Skechers, a world maker; Go Walk sole; cushioned
+- Skechers Go Walk Arch Fit | Step Above | Rs 20,174 | usual price, estimated Rs 33,624 | sizes US 6.5, US 8.5, US 9, US 9.5, US 10, US 11 | Skechers, a world maker; arch support; Go Walk sole; cushioned
+- Skechers Go Walk 4 | Step Above | Rs 8,851 | usual price, estimated Rs 17,702 | sizes US 6 | Skechers, a world maker; Go Walk sole; cushioned
+- Skechers On-The-Go Bliss | Step Above | Rs 11,193 | usual price, estimated Rs 22,385 | sizes US 6, US 6.5, US 7, US 7.5, US 8, US 9, US 9.5, US 10 | Skechers, a world maker; cushioned
+- Skechers Cessnock | Step Above | Rs 14,000 | usual price, estimated Rs 27,999 | sizes US 6, US 7, US 8, US 9, US 10, US 11 | Skechers, a world maker; cushioned
+- Skechers Go Walk Glide-Step Flex | Step Above | Rs 18,564 | usual price, estimated Rs 30,940 | sizes US 7, US 7.5, US 9, US 9.5, US 10, US 11 | Skechers, a world maker; memory foam; Go Walk sole; cushioned
+- Skechers Go Walk Arch Fit | Step Above | Rs 22,873 | usual price, estimated Rs 38,122 | sizes US 9, US 10, US 10.5, US 11, US 7, US 9.5 | Skechers, a world maker; arch support; Go Walk sole; cushioned
+
+Men, leather (112 picks)
+- Ionic Black Leather Jacket | The Jacket Maker | Rs 19,200 | usual price, estimated Rs 48,000 | sizes XS (US 34), S (US 36-38), M (US 40), L (US 42-44), XL (US 46), 2XL (US 48-50), 3XL (US 52), 4XL (US 54-56) | Rs 28,800 below the shop's own full price; real leather, says the shop; 14% below the usual price of a leather jacket; soft sheep leather
+- Crazy Horse Leather Laptop Bag | Idrees Leather | Rs 9,800 | usual price, estimated Rs 13,280 | Rs 3,480 below the shop's own full price; real leather, says the shop; 59% below the usual price of a leather office bag
+- Genuine Leather Jacket | Idrees Leather | Rs 11,999 | usual price, estimated Rs 14,999 | sizes XS, S, M, L, XL, 2XL, 3XL | real leather, says the shop; 46% below the usual price of a leather jacket
+- Aaron Leather Bomber Jacket | Idrees Leather | Rs 16,300 | usual price, estimated Rs 25,000 | sizes XS, S, M, L, XL, 2XL, 3XL | real leather, says the shop; 27% below the usual price of a leather jacket
+- Collar Jacket Mens | Idrees Leather | Rs 15,299 | usual price, estimated Rs 19,384 | sizes XS, S, M, L, XL, 2XL, 3XL | real leather, says the shop; 31% below the usual price of a leather jacket; soft sheep leather
+- Black Leather Jacket | Idrees Leather | Rs 15,800 | usual price, estimated Rs 19,692 | sizes XS, S, M, L, XL, 2XL, 3XL | real leather, says the shop; 29% below the usual price of a leather jacket; soft sheep leather
+- Laptop Bag | Idrees Leather | Rs 14,400 | usual price, estimated Rs 18,900 | real leather, says the shop; 40% below the usual price of a leather office bag
+- Mens Western Jackets | Idrees Leather | Rs 12,670 | usual price, estimated Rs 14,769 | sizes XS, S, M, L, XL, 2XL, 3XL | real leather, says the shop; 43% below the usual price of a leather jacket
+
+Kids, shoes (69 picks)
+- Skechers Back to School Shoe | Step Above | Rs 5,702 | usual price, estimated Rs 11,404 | sizes US 1, US 2, US 3, US 4, US 5, US 6, US 13 | Skechers, a world maker; cushioned
+- Skechers Big Stepz | Step Above | Rs 5,830 | usual price, estimated Rs 11,659 | sizes US 1, US 2, US 3, US 4 | Skechers, a world maker; cushioned
+- Skechers Go Run Fast | Step Above | Rs 7,515 | usual price, estimated Rs 15,029 | sizes US 6, US 8, US 9, US 10, US 7 | Skechers, a world maker; cushioned
+- Skechers Back to School Infant Shoe | Step Above | Rs 7,618 | usual price, estimated Rs 15,236 | sizes US 6, US 7, US 8, US 9, US 10 | Skechers, a world maker; cushioned
+- Skechers Go Run 600 | Step Above | Rs 7,751 | usual price, estimated Rs 15,502 | sizes US 1, US 1.5, US 2.5, US 4, US 5, US 10.5, US 11.5, US 12.5 | Skechers, a world maker; cushioned
+- Skechers Go Walk 3 | Step Above | Rs 8,080 | usual price, estimated Rs 16,159 | sizes US 4, US 5, US 6, US 13 | Skechers, a world maker; Go Walk sole
+- Skechers Microstrides | Step Above | Rs 8,343 | usual price, estimated Rs 16,686 | sizes US 1, US 2.5, US 4, US 5, US 10.5, US 11.5, US 12.5, US 13 | Skechers, a world maker; cushioned
+- Skechers Shuffles - Party Pets | Step Above | Rs 9,045 | usual price, estimated Rs 18,090 | sizes US 6, US 7, US 8, US 9, US 10 | Skechers, a world maker; cushioned
+
+Men, watch (53 picks)
+- Seiko SUR419P1 Men's Blue Dial - Sapphire Crystal Watch | Timeporium | Rs 66,600 | next shop asks Rs 87,300 | Rs 20,700 less than the next shop; Seiko, a real watchmaker; cheaper than the next dealer today; sapphire glass; 100 m water resistant
+- Roamer Men's Deep Sea Chronograph Stainless Steel Watch 851837 41 45 20 | Nizam Watch House | Rs 109,250 | usual price, estimated Rs 185,725 | Roamer, a real watchmaker; Swiss made; sapphire glass
+- Roamer Men's Monza Chronograph Stainless Steel Watch 850837 44 55 20 | Nizam Watch House | Rs 110,950 | usual price, estimated Rs 188,615 | Roamer, a real watchmaker; Swiss made; sapphire glass
+- Roamer Men's Primeline Daydate II Automatic Stainless Steel Watch 981666 41 05 50 | Nizam Watch House | Rs 159,500 | usual price, estimated Rs 271,150 | Roamer, a real watchmaker; Swiss made; automatic
+- Citizen AU1060-51E Eco-Drive Axiom Men's Watch - Black Dial, Stainless Steel | Timeporium | Rs 64,000 | next shop asks Rs 79,560 | Citizen, a real watchmaker; cheaper than the next dealer today; runs on light
+- Citizen CA4590-81X Eco-Drive Chronograph Men's Watch - Green Dial, Stainless Steel | Timeporium | Rs 88,000 | next shop asks Rs 101,320 | Citizen, a real watchmaker; cheaper than the next dealer today; runs on light; 100 m water resistant
+- Casio MTP-V006D-7B2 | ECasio Centre | Rs 8,900 | next shop asks Rs 12,200 | Casio, a real watchmaker; cheaper than the next dealer today
+- Citizen Tsuyosa NJ0151-53L Automatic Light Blue - 40mm | Timeporium | Rs 102,600 | next shop asks Rs 117,470 | Citizen, a real watchmaker; cheaper than the next dealer today; automatic; sapphire glass
+
+Men, winter (24 picks)
+- JCL Men's LA Baseball Jacket | Export Leftovers | Rs 2,999 | sizes S, M, L, XL | export piece at less than half of big-brand prices; export leftover, made for a foreign brand; 67% below what big brands ask for the same kind
+- JCL Men's West Coast Baseball Jacket | Export Leftovers | Rs 2,999 | sizes S, M, L, XL | export leftover, made for a foreign brand; 67% below what big brands ask for the same kind
+- JCL Men's Rookie Baseball Jacket | Export Leftovers | Rs 2,999 | sizes S, M, L, XL | export leftover, made for a foreign brand; 67% below what big brands ask for the same kind
+- Men's Quilted Puffer Jacket | Export Leftovers | Rs 3,399 | sizes M, XL, 2XL, L | export leftover, made for a foreign brand; 62% below what big brands ask for the same kind
+- JCL Men's New York Baseball Jacket | Export Leftovers | Rs 2,999 | sizes S, M, L | export leftover, made for a foreign brand; 67% below what big brands ask for the same kind
+- Men's Cornwall Quilted Puffer Jacket | Export Leftovers | Rs 3,599 | sizes S, M, L, XL | export leftover, made for a foreign brand; 60% below what big brands ask for the same kind
+- Men's Detachable Hood Padded Puffer Jacket | Export Leftovers | Rs 3,999 | sizes L, 2XL, M, XL | export leftover, made for a foreign brand; 56% below what big brands ask for the same kind
+- Cut Label Men's Brioche Knit Sweater | Export Leftovers | Rs 2,499 | sizes S, M, L, XL | export leftover, made for a foreign brand; 54% below what big brands ask for the same kind
+
+Women, eastern (24 picks)
+- 3 PIECE EMBROIDERED PAPER COTTON SUIT (LUXURY PRET) | Beechtree | Rs 7,590 | usual price, estimated Rs 14,691 | sizes 10 | Rs 7,101 below the shop's own full price; usually costs more than 95% of its kind; cotton
+- Turkish-Dobby Lawn-3 Piece (WP3PPBS26B2M19) | Bonanza Satrangi | Rs 6,495 | usual price, estimated Rs 10,392 | sizes 8, 10, 12, 14, 16 | usually costs more than 87% of its kind; lawn
+- O-White-Self Jacquard-3 Piece (WP3PSSS26S3A1) | Bonanza Satrangi | Rs 6,995 | usual price, estimated Rs 11,192 | sizes 8, 10, 12, 14, 16 | usually costs more than 89% of its kind; jacquard
+- S-Blue-Dobby-Lawn-3 Piece (WP3PSBS26B2M41) | Bonanza Satrangi | Rs 5,745 | usual price, estimated Rs 9,192 | sizes 8, 10, 12, 14, 16 | usually costs more than 83% of its kind; lawn
+- Pink-Jacquard-3 Piece (WP3PPBW25B10N36) | Bonanza Satrangi | Rs 5,995 | usual price, estimated Rs 9,592 | sizes 8, 10, 12, 14, 16 | usually costs more than 84% of its kind; jacquard
+- Multi-Lawn-3 Piece (WP3PPBS26B2M10) | Bonanza Satrangi | Rs 5,995 | usual price, estimated Rs 9,592 | sizes 8, 10, 12, 14, 16 | usually costs more than 84% of its kind; lawn
+- Peach-Cotton Silk-3 Piece (WP3PSBW25B11D34) | Bonanza Satrangi | Rs 6,245 | usual price, estimated Rs 9,992 | sizes 8, 10, 12, 14 | usually costs more than 87% of its kind; cotton
+- Hot-Pink-Cotton Linen-3 Piece (WP3PSBS26B1F32) | Bonanza Satrangi | Rs 6,495 | usual price, estimated Rs 10,392 | sizes 8, 10, 12, 14 | usually costs more than 87% of its kind; cotton
+
+Women, tops (24 picks)
+- DRESS (E3307/108/815) | Ethnic | Rs 4,190 | usual price, estimated Rs 6,987 | sizes XS, S, M, L | usually costs more than 94% of its kind
+- EMBROIDERED DRESS (E1102/101/902) | Ethnic | Rs 3,590 | usual price, estimated Rs 5,988 | sizes XS, S, M, L | usually costs more than 91% of its kind
+- Women Printed Dress | Engine | Rs 2,400 | usual price, estimated Rs 4,000 | sizes S, M | usually costs more than 78% of its kind; cotton
+- Women Button Down Top | Engine | Rs 1,650 | usual price, estimated Rs 2,750 | sizes S | usually costs more than 53% of its kind; lawn
+- TOP (E0711/119/902) | Ethnic | Rs 2,990 | usual price, estimated Rs 4,989 | sizes XS, S, M, L | usually costs more than 86% of its kind
+- DRESS (E3344/108/001) | Ethnic | Rs 3,590 | usual price, estimated Rs 5,988 | sizes S, M, L | usually costs more than 91% of its kind
+- Women Printed Dress | Engine | Rs 2,100 | usual price, estimated Rs 3,500 | sizes S | usually costs more than 71% of its kind; cotton
+- Women Printed Dress | Engine | Rs 2,250 | usual price, estimated Rs 3,750 | sizes S | usually costs more than 73% of its kind; cotton
+
+Kids, tops (17 picks)
+- PINK RAW SILK INFANT GIRL DRESS | JIK-S-JGIN-23-050 | J. | Rs 1,581 | usual price, estimated Rs 3,689 | sizes 3 M | usually costs more than 99% of its kind; silk
+- Boys Casual Shirt | Engine | Rs 1,200 | usual price, estimated Rs 2,000 | sizes 7-8 Y, 9-10 Y, 11-12 Y, 13-14 Y | usually costs more than 86% of its kind; cotton
+- Girls Button Down Top | Engine | Rs 1,200 | usual price, estimated Rs 2,000 | sizes 7-8 Y, 9-10 Y, 11-12 Y, 13-14 Y | usually costs more than 86% of its kind; cotton
+- Girls Top | Engine | Rs 1,200 | usual price, estimated Rs 2,000 | sizes 7-8 Y, 9-10 Y, 11-12 Y, 13-14 Y | usually costs more than 86% of its kind; cotton
+- Boys Casual Shirt | Engine | Rs 990 | usual price, estimated Rs 1,650 | sizes 2 Y, 3 Y, 4 Y, 5-6 Y | usually costs more than 70% of its kind; cotton
+- Boys Casual Shirt | Engine | Rs 900 | usual price, estimated Rs 1,500 | sizes 6-9 M, 9-12 M, 12-18 M, 18-24 M | usually costs more than 64% of its kind; cotton
+- Girls Dress | Engine | Rs 900 | usual price, estimated Rs 1,500 | sizes 2 Y, 3 Y, 4 Y | usually costs more than 64% of its kind; lawn
+- Boys Casual Shirt | Engine | Rs 1,140 | usual price, estimated Rs 1,900 | sizes 7-8 Y, 9-10 Y, 11-12 Y, 13-14 Y | usually costs more than 82% of its kind; linen
+
+Kids, winter (14 picks)
+- Kid's Lightweight Contrast Puffer Jacket | Export Leftovers | Rs 2,549 | usual price, estimated Rs 2,999 | sizes 3-4 Years, 5-6 Years, 7-8 Years, 9-10 Years, 11-12 Years, 13-14 Years | export leftover, made for a foreign brand; 43% below what big brands ask for the same kind
+- Kid's Lightweight Contrast Panel Puffer Jacket | Export Leftovers | Rs 2,549 | usual price, estimated Rs 2,999 | sizes 3-4 Years, 5-6 Years, 7-8 Years, 9-10 Years, 11-12 Years, 13-14 Years | export leftover, made for a foreign brand; 43% below what big brands ask for the same kind
+- ZL Boy's Contrast Sleeve Puffer Jacket | Export Leftovers | Rs 2,999 | sizes 7-8 Years, 9-10 Years, 11-12 Years, 13 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- Girl's Fur Bell Sleeve Jacket | Export Leftovers | Rs 2,499 | sizes 9 (2-3 Years), 11 (3-4 Years) | export leftover, made for a foreign brand; 44% below what big brands ask for the same kind
+- Cut Label Boy's Hooded Puffer Jacket | Export Leftovers | Rs 1,499 | usual price, estimated Rs 1,999 | sizes 4-5 Years | export leftover, made for a foreign brand; 67% below what big brands ask for the same kind
+- ZL Kid's Puffer Jacket | Export Leftovers | Rs 1,499 | sizes 1-2 Years | export leftover, made for a foreign brand; 67% below what big brands ask for the same kind
+- Girl's Hooded Wool Coat | Export Leftovers | Rs 2,999 | sizes 100 (6 Years), 120 (8 Years) | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- Girls Chunky Jacket | Engine | Rs 3,000 | usual price, estimated Rs 5,001 | sizes 2 Y, 3 Y, 4 Y, 5-6 Y | usually costs more than 91% of its kind; wool
+
+Men, tops (14 picks)
+- Men Relaxed Fit Casual Shirt | Engine | Rs 1,500 | usual price, estimated Rs 2,500 | sizes S, M, L, XL | usually costs more than 63% of its kind; cotton
+- Basic Shirt | Outfitters | Rs 1,790 | usual price, estimated Rs 2,990 | sizes S, M, L, XL | usually costs more than 81% of its kind; 100% cotton
+- Men Loose Fit Casual Shirt | Engine | Rs 1,650 | usual price, estimated Rs 2,750 | sizes S | usually costs more than 76% of its kind; cotton
+- Men Regular Fit Casual Shirt | Engine | Rs 1,650 | usual price, estimated Rs 2,750 | sizes S, M, L, XL | usually costs more than 76% of its kind; cotton
+- Men Relaxed Fit Casual Shirt | Engine | Rs 1,800 | usual price, estimated Rs 3,000 | sizes XL | usually costs more than 85% of its kind; jacquard
+- Men Zip-Up Upper | Engine | Rs 2,700 | usual price, estimated Rs 4,501 | sizes S, M, L | usually costs more than 96% of its kind
+- Men Basic Zip-Up Upper | Engine | Rs 2,700 | usual price, estimated Rs 4,501 | sizes S, M | usually costs more than 96% of its kind
+- Men Regular Fit Casual Shirt | Engine | Rs 1,500 | usual price, estimated Rs 2,500 | sizes S, XL, XXL | usually costs more than 63% of its kind; cotton
+
+Kids, bottoms (12 picks)
+- LTD Girl's Wide Leg Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 8 Years, 9 Years, 10 Years, 11 Years, 12 Years, 13 Years, 14 Years, 15 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- NI Boy's Loose Fit Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 10 Years, 11 Years, 12 Years, 13 Years, 14 Years, 6 Years, 7 Years, 8 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- Boy's Hamburg Regular Fit Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 8 Years, 10 Years, 12 Years, 14 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- Boy's Five-Pocket Slim Fit Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 3 Years, 4 Years, 5 Years, 6 Years, 7 Years, 8 Years, 9 Years, 10 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- NI Girl's Extra Wide Leg Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 11 Years, 12 Years, 13 Years, 14 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- LTD Girl's Barrel Fit Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 9 Years, 11 Years, 12 Years, 13 Years, 14 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- NI Girl's Loose Fit Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 8 Years, 9 Years, 10 Years, 11 Years, 12 Years, 13 Years, 14 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- NI Girl's Balloon Fit Jeans | Export Leftovers | Rs 1,274 | usual price, estimated Rs 1,499 | sizes 6 Years, 7 Years, 8 Years | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+
+Women, winter (10 picks)
+- QZ Women's Waffle Sleeve Puffer Jacket | Export Leftovers | Rs 4,199 | sizes S, M, L, XL | export piece at less than half of big-brand prices; export leftover, made for a foreign brand; 53% below what big brands ask for the same kind
+- QZ Women's Fur Sleeve Puffer Jacket | Export Leftovers | Rs 4,199 | sizes S, M, L, XL | export leftover, made for a foreign brand; 53% below what big brands ask for the same kind
+- CCC Women's Roll Neck Sweater | Export Leftovers | Rs 2,999 | sizes M, L, XL | export leftover, made for a foreign brand; 57% below what big brands ask for the same kind
+- RSG Women's Cropped Flap Bomber Jacket | Export Leftovers | Rs 3,199 | usual price, estimated Rs 3,999 | sizes S, M | export leftover, made for a foreign brand; 64% below what big brands ask for the same kind
+- CCC Women's Striped Roll Neck Sweater | Export Leftovers | Rs 3,199 | sizes L | export leftover, made for a foreign brand; 54% below what big brands ask for the same kind
+- RSG Women's Crop Puffer Jacket | Export Leftovers | Rs 3,999 | sizes S | export leftover, made for a foreign brand; 56% below what big brands ask for the same kind
+- Polo Republica Women's Elegance Terry Long Coat - Premium Seasonal Wear | Export Leftovers | Rs 2,199 | sizes L | export leftover, made for a foreign brand; 76% below what big brands ask for the same kind
+- Women Long Jacket | Engine | Rs 6,000 | usual price, estimated Rs 10,002 | sizes S | usually costs more than 85% of its kind
+
+Women, watch (10 picks)
+- Casio LTP-1335D-5AVDF | ECasio Centre | Rs 12,460 | next shop asks Rs 16,200 | Casio, a real watchmaker; cheaper than the next dealer today
+- Casio LTP-1302SG-7AV | ECasio Centre | Rs 16,020 | next shop asks Rs 20,700 | Casio, a real watchmaker; cheaper than the next dealer today
+- Casio LTP-1303SG-7AVDF | ECasio Centre | Rs 15,575 | next shop asks Rs 19,800 | Casio, a real watchmaker; cheaper than the next dealer today
+- Casio LTP-V006D-1B2 | ECasio Centre | Rs 8,900 | next shop asks Rs 11,200 | Casio, a real watchmaker; cheaper than the next dealer today
+- Casio LTP-V006D-7B2 | ECasio Centre | Rs 8,900 | next shop asks Rs 11,200 | Casio, a real watchmaker; cheaper than the next dealer today
+- Casio LTP-V004D-7BUDF | ECasio Centre | Rs 8,900 | next shop asks Rs 11,200 | Casio, a real watchmaker; cheaper than the next dealer today
+- Casio LTP-1308D-9AV | ECasio Centre | Rs 12,460 | next shop asks Rs 14,700 | Casio, a real watchmaker; cheaper than the next dealer today
+- Citizen EQ0603-59E Women's Watch - Black Dial, Gold-Tone Stainless Steel | Timeporium | Rs 32,000 | usual price, estimated Rs 39,522 | Citizen, a real watchmaker
+
+Women, leather (8 picks)
+- Coco Shoulder Bag | Julke | Rs 8,200 | usual price, estimated Rs 16,400 | Rs 8,200 below the shop's own full price; real leather, says the shop; 38% below the usual price of a leather bag
+- Wrappe Women Wallets | Julke | Rs 2,445 | usual price, estimated Rs 8,150 | real leather, says the shop; 33% below the usual price of a leather wallet
+- Bellezza Clutch | Kordovan | Rs 6,500 | real leather, says the shop; 51% below the usual price of a leather bag
+- Kelsey Women Wallets | Julke | Rs 2,850 | usual price, estimated Rs 5,700 | real leather, says the shop; 22% below the usual price of a leather wallet
+- Red Wine Leather Backpack for Girls College & Travel Bag | House of Leather | Rs 15,572 | real leather, says the shop; 29% below the usual price of a leather backpack; cow leather
+- Leather Travel Backpack for Girls | Navy Blue Full-Grain Cowhide Backpack | House of Leather | Rs 15,572 | real leather, says the shop; 29% below the usual price of a leather backpack; full-grain leather
+- Leather Bucket Bag for Women | Crocodile Embossed Structured Mini Top Handle Handbag with  | House of Leather | Rs 10,239 | usual price, estimated Rs 10,242 | real leather, says the shop; 22% below the usual price of a leather bag; cow leather
+- Chocolate Brown Tote Bag for Women | House of Leather | Rs 10,239 | usual price, estimated Rs 10,240 | real leather, says the shop; 22% below the usual price of a leather bag; cow leather
+
+Electronics, kitchen (6 picks)
+- DELONGHI COFFEE MAKER SPECIALISTA EC9555.BK | Al-Fatah | Rs 227,050 | next shop asks Rs 254,589 | Delonghi, a known maker; cheaper than the next shop today
+- Anex AG-9029 Microwave Oven With Official Warranty | Telemart | Rs 24,329 | next shop asks Rs 28,405 | Anex, a known maker; cheaper than the next shop today
+- Anex AG-2132 Deluxe Sandwich Maker With Official Warranty | Telemart | Rs 8,099 | next shop asks Rs 9,405 | Anex, a known maker; cheaper than the next shop today
+- Anex AG-2029 Deluxe Roti Maker With Offiicial Warranty | Telemart | Rs 14,450 | next shop asks Rs 16,625 | Anex, a known maker; cheaper than the next shop today
+- Anex AG-645 Deluxe Grinder Wet & Dry With Official Warranty | Telemart | Rs 7,850 | next shop asks Rs 9,025 | Anex, a known maker; cheaper than the next shop today
+- Dawlance DW-530 AF Air Fryer Microwave Oven 30 Liter with Official Warranty | Telemart | Rs 44,999 | next shop asks Rs 49,305 | Dawlance, a known maker; cheaper than the next shop today
+
+Electronics, appliance (4 picks)
+- Super Asia SA-210 Washing Machine 4 Kg - Grey | Daraz | Rs 15,000 | next shop asks Rs 19,499 | Super Asia, a known maker; cheaper than the next shop today
+- SUPER ASIA AIR COOLER ECM-6500 PLUS FAST COOL | Al-Fatah | Rs 37,905 | next shop asks Rs 50,099 | Super Asia, a known maker; cheaper than the next shop today
+- Haier 6.5 Cu Ftc / E-Star Series / HRF-186 EBD (Deepest Freeze + Direct Cool + 1 Hour Icin | Daraz | Rs 48,949 | next shop asks Rs 53,999 | Haier, a known maker; cheaper than the next shop today
+- PHILIPS GARMENTS STEAMER STE1030/26 | Al-Fatah | Rs 30,305 | next shop asks Rs 34,999 | Philips, a known maker; cheaper than the next shop today
+
+Men, bottoms (4 picks)
+- Cut Label Men's Straight Fit Mbala Jeans | Export Leftovers | Rs 1,599 | usual price, estimated Rs 2,499 | export leftover, made for a foreign brand; 47% below what big brands ask for the same kind
+- Cut Label Men's Verdon Slim Fit Jeans | Export Leftovers | Rs 1,999 | export leftover, made for a foreign brand; 33% below what big brands ask for the same kind
+- Skater Fit Jeans With Laser Print | Outfitters | Rs 2,190 | usual price, estimated Rs 3,739 | sizes 34, 36 | usually costs more than 78% of its kind; 100% cotton
+- Straight Carpenter Jeans | Outfitters | Rs 2,190 | usual price, estimated Rs 3,739 | sizes 34 | usually costs more than 78% of its kind; 100% cotton
+
+Men, eastern (4 picks)
+- MAROON COTTON SPECIAL KURTA | J. | Rs 6,796 | usual price, estimated Rs 11,893 | sizes S, M, L, XL | usually costs more than 92% of its kind; cotton
+- Brown-Blended-Kurta Trouser - (MP2PSBW25ADJ22) | Bonanza Satrangi | Rs 4,495 | usual price, estimated Rs 7,192 | sizes XS, S, M, L, XL, XXL | usually costs more than 76% of its kind; cotton
+- Sage-Blended-Kurta Trouser - (MP2PBBS26BM1F25) | Bonanza Satrangi | Rs 3,995 | usual price, estimated Rs 6,392 | sizes XS, S, M, L, XL, XXL | usually costs more than 64% of its kind
+- Men Suit | Engine | Rs 4,200 | usual price, estimated Rs 7,001 | sizes S, M | usually costs more than 75% of its kind
+
+Kids, eastern (4 picks)
+- Girls Suit | Engine | Rs 2,100 | usual price, estimated Rs 3,500 | sizes 7-8 Y, 9-10 Y, 11-12 Y, 13-14 Y | usually costs more than 75% of its kind; cotton
+- EMBROIDERED SUIT (E1516/402/005 E1516/302/005) | Ethnic | Rs 2,990 | usual price, estimated Rs 4,989 | sizes 9-10Y, 10-11Y, 11-12Y, 12-13Y, 13-14Y | usually costs more than 92% of its kind
+- Boys Suit | Engine | Rs 1,800 | usual price, estimated Rs 3,000 | sizes 2 Y, 3 Y, 4 Y | usually costs more than 59% of its kind
+- PRINTED SUIT (E1660/402/005 E1660/302/005) | Ethnic | Rs 2,090 | usual price, estimated Rs 3,491 | sizes 7-8Y | usually costs more than 71% of its kind
+
+Women, bottoms (3 picks)
+- Women Flared Trouser | Engine | Rs 2,400 | usual price, estimated Rs 4,000 | sizes S-28, S-30, S-32, S-34 | usually costs more than 74% of its kind
+- Women Straight Fit Trouser | Engine | Rs 2,400 | usual price, estimated Rs 4,000 | sizes S-28, S-30, S-32, S-34 | usually costs more than 74% of its kind
+- SKIRT (E1116/101/902) | Ethnic | Rs 2,090 | usual price, estimated Rs 3,491 | sizes XS, S, M, L | usually costs more than 64% of its kind
+
+Electronics, care (2 picks)
+- Philips 3000 Series 2100W Hair Dryer (BHD340/10) | PriceOye | Rs 14,149 | next shop asks Rs 17,999 | Rs 3,850 less than the next shop; Philips, a known maker; cheaper than the next shop today
+- Westpoint WF-6280 Professional Hair Dryer With Official Warranty | Telemart | Rs 7,050 | next shop asks Rs 7,799 | Westpoint, a known maker; cheaper than the next shop today
+
+Women, unstitched (1 picks)
+- Green Raw Silk Embroidered Unstitched 3Pc | J. | Rs 9,268 | usual price, estimated Rs 16,219 | sizes 3 Piece | usually costs more than 99% of its kind; silk
