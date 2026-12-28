@@ -106,3 +106,9 @@ ok('Skechers dealer: maker named, men, sizes marked US',SA[0]['t']=='Skechers Go
 ok('made-to-order shoes are left out',K('gomilaintersole.pk',1,"Kabe - Men's Tan Calf Leather Oxford Shoe",26500,0,['Made to order'],body='calf leather')==[])
 ub=dict(h='h',who='men',f='used',t='Skechers');ok('used pairs stay out of today’s best',q.best([Y('u',99,f='used',cat='shoes')],{},100)==[])
 tk=K('telemart.pk',1,'SanDisk Ultra Flair USB Flash Drive',2499,8000);ok('a crossed-out price alone is no proof for electronics',top(tk) in([0],[]))
+
+def tw(prices,hist):
+  p=dict(id=1,title='Plain Towel',handle='t',vendor='Gul Ahmed',product_type='Towels',tags=['home'],options=[dict(name='Size')],images=[dict(src='https://x/i.jpg')],body_html='',variants=[dict(title=f's{i}',option1=f's{i}',option2=None,option3=None,price=str(a),compare_at_price='4000',available=True) for i,a in enumerate(prices)])
+  X=c.read('www.gulahmedshop.com',[p],{'1':[c.TODAY-1,c.TODAY-3,hist]})[0];c.judge(X);return X[0]['drop']
+ok('a small size back in stock is no price drop',tw([990,2670],2670)==0)
+ok('a real price drop is still seen',tw([990,990],2670)>.6)

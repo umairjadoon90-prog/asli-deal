@@ -22,6 +22,7 @@ Read this before changing which deals are shown. Add a dated line whenever somet
 - 2026-12-25 "Today's best" holds at most 15, two for each shop, and what was shown for days makes room.
 - 2026-12-25 An outside review was checked claim by claim. Right: a crossed-out price proves nothing for electronics (SanDisk 32 GB at Telemart); Breakout's "suede" bag has no leather in its text; "wear it with denim" is not denim; used pairs, washing machines and basic Casios are no finds; last sizes are where the deep cuts are. Wrong: The Jacket Maker is not always on sale (83% of its goods have no reduction); Julke's Coco does say real leather; Engine's picks are those below its usual 50% sale; Be Rico and Nero Rico are different shoes.
 - 2026-12-25 Step Above (says: authorised Skechers dealer) had 146 designs at half price; similar new pairs cost about Rs 30,000 to 34,000 at Jango Mall and Bata, so its full prices look normal. Gomila Intersole makes calf leather shoes in Lahore; only reduced or ready-made pairs with a description are read.
+- 2026-12-28 A listing with sizes at different prices cannot show a price drop from its lowest price alone. A shop's page can hold 249 items and still not be the last one.
 
 ## Shops looked at and not used
 Sharrys and Barcode Garments (mostly plain prints), Clad Forte (very small), Export Club, Qurat Clothing, The Watches Inc, PakWatchCollector and The Luxury Leather (no public price list), Khaadi, Sapphire, Czone, Paklap, HomeShopping (cannot be read).

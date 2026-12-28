@@ -68,7 +68,7 @@ def fetch(h):
   for p in range(1,101):
     P=get(f'https://{h}/products.json?limit=250&page={p}')['products']
     for x in P: out[x['id']]=x
-    if len(P)<250: break
+    if len(P)<200: break      # a full page can be a few short of 250 when the shop hides some items
   return list(out.values())
 
 W=lambda s:re.compile(r'(?<![a-z])(?:'+s+r')(?![a-z])')
@@ -165,6 +165,8 @@ def read(h,P,old):
     if caps: items[-1]['t']+=f' ({caps[0]} for this price)'
     if X.get('one'): items[-1]['sz']=X['one']
     if p.get('created_at'): items[-1]['age']=max(0,TODAY-int(calendar.timegm(time.strptime(p['created_at'][:10],'%Y-%m-%d'))//86400))
+    Q=[float(x['price']) for x in V if float(x['price'] or 0)>0]
+    if Q and max(Q)>1.15*min(Q): items[-1]['mixed']=1      # hand towel and bath towel in one listing: when the small one comes back in stock, nothing got cheaper
     items[-1]['about']=quality.about(p,h) if 'body_html' in p else {}
     if p.get('tags') and h=='gomilaintersole.pk': items[-1]['rtw']=bool(re.search(r'\brtw\b',' '.join(p['tags']),re.I))
   return items,mem
@@ -199,7 +201,7 @@ def judge(items):
     return max(c,statistics.median(own)) if len(own)>=5 else c
   for x in items:
     x['habit']=custom(x)
-    seen=usual_seen(x['H'],x['p']);x['seen']=seen is not None
+    seen=None if x.get('mixed') else usual_seen(x['H'],x['p']);x['seen']=seen is not None
     x['usual']=seen or round(x['was']*(1-custom(x))) if (seen or x['was']) else x['p']
     if x.get('f')=='used': x['usual']=x['p'];x['was']=0            # the "old price" of a used pair means nothing
     x['real']=max(0,1-x['p']/x['usual']) if x['usual'] else 0
@@ -211,7 +213,7 @@ def judge(items):
     x['alt']=min(others.values(),key=lambda y:y['p']) if others else None;x['shops']=len(others)+1
     if x['alt']: x['usual']=max(x['p'],x['alt']['p']);x['real']=1-x['p']/x['usual']   # what another shop asks today for the same model says more than any tag
     if x['alt']: x['cheaper']=1. if x['p']<=x['alt']['p'] else 0.
-    E=x['H'];x['drop']=1-E[-1]/E[-3] if len(E)>=5 and E[-2]>=TODAY-3 and E[-1]<E[-3] else 0
+    E=x['H'];x['drop']=1-E[-1]/E[-3] if not x.get('mixed') and len(E)>=5 and E[-2]>=TODAY-3 and E[-1]<E[-3] else 0
     x['low']=x['seen'] and x['p']<=min(E[2::2]) and x['real']>.05
     left=len(x['sz'])/x['all'] if x['all'] else 1
     x['score']=100*(.62*min(1,max(x['real'],x['drop'])/.6)+.23*(x['cheaper'] if x['cheaper'] is not None else .4)+.15*min(1,left*1.5))
