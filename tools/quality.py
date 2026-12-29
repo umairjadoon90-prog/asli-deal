@@ -21,7 +21,7 @@ def about(p,h=None):
   """What the shop's own text says about material and comfort."""
   t=re.sub('<[^>]+>|&nbsp;',' ',p.get('body_html') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else [])+' '+p['title'];g=(PLAIN if h in('breakout.com.pk','outfitters.com.pk') else GOODS).search(t) or h=='gomilaintersole.pk' and re.search(r'\b(?:calf|grain|suede|patent) ?(?:leather)?',t,re.I)      # a fashion shop's "suede" is a look, not a material
   flat=p.get('vendor','').lower().startswith('julk') and p.get('product_type') in('Flats','Comfort')      # mostly open sandals there
-  return dict(office=bool(re.search(r'\boffice\b|\bformal\b|dress shoe|oxford|derby|brogue|loafer',t,re.I)),grain=next((n for r,n in((r'full[- ]grain','full-grain leather'),(r'top[- ]grain','top-grain leather'),(r'sheep ?skin|lamb ?skin|sheep leather|lamb leather','soft sheep leather'),(r'cow ?hide|cow leather','cow leather')) if re.search(r,t,re.I)),''),feat=[n for r,n in FEAT if r.search(t)][:3],open=flat or bool(OPEN.search(p['title']+' '+(p.get('product_type') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else []))),leather=bool(g) and not re.search(r'faux|artificial leather|vegan leather|synthetic leather|pu leather',t,re.I),synth=bool(SYNTH.search(t)),sole=[n for r,n in SOLES if r.search(t)][:3],cloth=(CLOTH.search(p['title']+' '+re.sub(r'\b(?:denim|leather)\b','',t,flags=re.I)) or [''])[0].lower(),plastic=bool(re.search(r'\b(?:acrylic|polyester|nylon)\b',t,re.I)) and not re.search(r'cotton|wool|linen',t,re.I))      # "wear it with denim" does not make a T-shirt denim
+  return dict(sewn=bool(re.search(r'hand[- ](?:saddle[- ])?stitch',t,re.I)),tan=bool(re.search(r'italian',t,re.I)),quick=bool(re.search(r'quick[- ](?:release|pins?)',t,re.I)),office=bool(re.search(r'\boffice\b|\bformal\b|dress shoe|oxford|derby|brogue|loafer',t,re.I)),grain=next((n for r,n in((r'full[- ]grain','full-grain leather'),(r'top[- ]grain','top-grain leather'),(r'sheep ?skin|lamb ?skin|sheep leather|lamb leather','soft sheep leather'),(r'cow ?hide|cow leather','cow leather')) if re.search(r,t,re.I)),''),feat=[n for r,n in FEAT if r.search(t)][:3],open=flat or bool(OPEN.search(p['title']+' '+(p.get('product_type') or '')+' '+' '.join(p['tags'] if isinstance(p.get('tags'),list) else []))),leather=bool(g) and not re.search(r'faux|artificial leather|vegan leather|synthetic leather|pu leather',t,re.I),synth=bool(SYNTH.search(t)),sole=[n for r,n in SOLES if r.search(t)][:3],cloth=(CLOTH.search(p['title']+' '+re.sub(r'\b(?:denim|leather)\b','',t,flags=re.I)) or [''])[0].lower(),plastic=bool(re.search(r'\b(?:acrylic|polyester|nylon)\b',t,re.I)) and not re.search(r'cotton|wool|linen',t,re.I))      # "wear it with denim" does not make a T-shirt denim
 
 
 def piece(t):
@@ -39,8 +39,8 @@ def picks(items,known):
   for x in items:
     x['top']=0;t=x['t'];q=x.get('about') or {};L=kind.get((x['who'],x['cat']),[]);cls=bisect.bisect_left(L,x['usual'])/len(L) if len(L)>=30 else .5
     many=len(x['sz'])>=(3 if x['all']>=4 else 1) or not x['all'];save=x['usual']-x['p'];why=[];n_=len(x['sz']);x['last']=x['all']>=5 and 1<=n_<=max(2,.35*x['all'])
-    if x['cat']=='watch':
-      r=watch_pick(x)
+    if x['cat'] in('watch','strap'):
+      r=(watch_pick if x['cat']=='watch' else strap_pick)(x)
       if not r: continue
       m,why=r
     elif x['cat']=='leather' or x.get('f')=='leftover':
@@ -99,7 +99,9 @@ def picks(items,known):
   for x in sorted(items,key=lambda x:-x['top']):
     if not x['top']: break
     k=(x['h'],x['same'] or re.sub(r'[^a-z ]','',x['t'].lower())[:28].strip(),x['p']);g=(x['h'],x['who'],x['cat'],bool((x.get('about') or {}).get('open')),lkind(x['t']) if x['cat']=='leather' else '');u=(x['who'],x['cat'],g[4]);w=(x['who'],x['why'][0]) if x['cat']=='watch' else None      # no maker may fill the watches
-    if k in seen or w and n.get(w,0)>=20 or n.get(g,0)>=((12 if g[3] else 60) if x['cat']=='shoes' else 30 if x['cat']=='watch' else 20) or n.get(u,0)>=(200 if x['cat']=='shoes' else 90 if x['cat']=='watch' else 12 if g[4] in('belt','wallet') else 60): x['top']=0;continue
+    if x['cat']=='strap':      # one of each colour, and a few colours of each price, or one maker's cheapest line would be the whole section
+      col=x['t'].split(' - ')[-1] if re.match(r'\W*E\d',x['t']) else re.split(r' (?:rally|minimal|full|parallel|hollow|hand)\b',x['t'],flags=re.I)[0];k=(x['h'],col.lower(),x['p']);w=(x['h'],'strap',x['p'])
+    if k in seen or w and n.get(w,0)>=(8 if x['cat']=='strap' else 20) or n.get(g,0)>=((12 if g[3] else 60) if x['cat']=='shoes' else 30 if x['cat'] in('watch','strap') else 20) or n.get(u,0)>=(200 if x['cat']=='shoes' else 90 if x['cat']=='watch' else 12 if g[4] in('belt','wallet') else 60): x['top']=0;continue
     seen.add(k);n[g]=n.get(g,0)+1;n[u]=n.get(u,0)+1
     if w: n[w]=n.get(w,0)+1
 
@@ -144,6 +146,27 @@ def watch_pick(x):
   if x['p']>(1500000 if re.search('omega',m[0],re.I) else 400000): return
   f=(x.get('about') or {}).get('feat',[])
   return min(100,round(62+80*min(.3,x['real'])+(10 if near else 0)+4*len(f)+(4 if re.search('orient|seiko|citizen|tissot|omega|longines|hamilton',m[0],re.I) else 0))),[m[0].title().replace('G-Shock','Casio G-Shock').replace('Edifice','Casio Edifice')+', a real watchmaker']+(['cheaper than the next dealer today'] if near else [])+(['pre-owned: see it in person first'] if PREOWNED.search(x['t']) else [])+f[:2]
+
+STRAP_SHOPS=('leathermanpk.com','jildcraft.com','ecasiocentre.pk')
+def strap(p,h):
+  """A leather strap for an ordinary watch, with the widths in stock as its sizes; None for anything else. A strap is chosen by the gap between the lugs, so one without a width is no use."""
+  t=p['title']
+  if h not in STRAP_SHOPS or not re.search(r'\bstraps?\b',t,re.I) or re.search(r'apple|samsung|galaxy|fitbit|cuff|python|ostrich|fish|crocodile|alligator|camera|key ?chain|bag\b',t,re.I): return
+  body=re.sub('<[^>]+>|&nbsp;',' ',p.get('body_html') or '')
+  if FAKE.search(t+' '+body) or not re.search('leather',t+' '+body,re.I): return
+  V=[]
+  for v in p['variants']:
+    m=re.match(r'\s*(1[6-9]|2[0-6]) ?mm\b',next((o for o in (v.get('option1'),v.get('option2'),v.get('option3')) if o and re.match(r'\s*\d\d ?mm\b',o,re.I)),''),re.I) or re.search(r'\b(1[6-9]|2[0-6]) ?mm\b',t,re.I)
+    if m: V.append({**v,'option1':m[1]+' mm','option2':None,'option3':None})
+  V.sort(key=lambda v:v['option1'])
+  if not any(v.get('available') and v['option1'][:2] in('18','19','20','21','22') for v in V): return
+  return {**p,'title':re.sub('Musatrd','Mustard',t.title()) if t.isupper() else t,'options':[dict(name='Size')],'variants':V}
+def strap_pick(x):
+  """Judged by leather, handwork and price together; a strap above Rs 6,000 is a luxury and no find."""
+  q=x.get('about') or {}
+  if x['p']>6000: return
+  m=66+(9 if q.get('sewn') else 0)+(9 if q.get('tan') else 0)+(8 if x['p']<=2500 else 4 if x['p']<=3500 else -6)+(4 if re.search(r'black|brown|\btan\b|burgundy|natural|navy|blue',x['t'],re.I) else 0)-(14 if re.search('engraved',x['t'],re.I) else 0)+20*min(.3,x['real'])      # a plain strap goes with every watch, a cut pattern with few
+  return min(100,round(m)),['real leather, says the shop']+(['Italian leather'] if q.get('tan') else [])+(['stitched by hand'] if q.get('sewn') else [])+(['quick to change, no tool needed'] if q.get('quick') else [])
 
 LEATHER_SHOPS=('idreesleather.com','kordovanleather.com','www.thejacketmaker.pk','www.houseofleather.pk','hussainleathers.store','www.julke.pk')
 FAKE=re.compile(r'faux|artificial leather|vegan leather|synthetic leather|\bpu\b|pu[- ]leather|leatherette|rexine|bonded',re.I)

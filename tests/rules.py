@@ -112,3 +112,13 @@ def tw(prices,hist):
   X=c.read('www.gulahmedshop.com',[p],{'1':[c.TODAY-1,c.TODAY-3,hist]})[0];c.judge(X);return X[0]['drop']
 ok('a small size back in stock is no price drop',tw([990,2670],2670)==0)
 ok('a real price drop is still seen',tw([990,990],2670)>.6)
+
+def st(t,opts,h='leathermanpk.com',pr=1800,body='Handcrafted from Italian vegetable leather. Hand stitched.'):
+  p=dict(id=1,title=t,handle='s',vendor='',product_type='',tags=[],options=[dict(name='SIZE'),dict(name='WRIST SIZE')],images=[dict(src='https://x/i.jpg')],body_html=body,variants=[dict(title=o,option1=o,option2='Small 115/75mm',option3=None,price=str(pr),compare_at_price=None,available=a) for o,a in opts])
+  X=c.read(h,[p],{})[0];c.judge(X);q.picks(X,lambda t:0);return X
+a=st('TAN RALLY LEATHER WATCH STRAPS',[('18MM',True),('20MM',True),('22MM',False)])
+ok('strap: widths in stock are its sizes',a[0]['cat']=='strap' and a[0]['sz']==['18 mm','20 mm'] and a[0]['top']>=80 and a[0]['t']=='Tan Rally Leather Watch Straps')
+ok('strap: smart-watch bands, snake skin and fake leather out',not st('BLUE APPLE WATCH STRAPS',[('38MM',True)]) and not st('PYTHON SKIN WATCH STRAPS',[('20MM',True)]) and not st('TAN STRAP',[('20MM',True)],body='PU leather'))
+ok('strap: a sold-out width or a dear one is no pick',not st('TAN LEATHER STRAP',[('20MM',False)]) and st('TAN LEATHER STRAP',[('20MM',True)],pr=9500)[0]['top']==0)
+ok('strap: not renamed Casio',st('Genuine Leather Watch Strap',[('18mm',True)],h='ecasiocentre.pk')[0]['t']=='Genuine Leather Watch Strap')
+ok('strap shops: nothing but straps',not st('PHONE CASE LEATHER',[('20MM',True)]))
