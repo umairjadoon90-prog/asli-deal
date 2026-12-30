@@ -122,3 +122,20 @@ ok('strap: smart-watch bands, snake skin and fake leather out',not st('BLUE APPL
 ok('strap: a sold-out width or a dear one is no pick',not st('TAN LEATHER STRAP',[('20MM',False)]) and st('TAN LEATHER STRAP',[('20MM',True)],pr=9500)[0]['top']==0)
 ok('strap: not renamed Casio',st('Genuine Leather Watch Strap',[('18mm',True)],h='ecasiocentre.pk')[0]['t']=='Genuine Leather Watch Strap')
 ok('strap shops: nothing but straps',not st('PHONE CASE LEATHER',[('20MM',True)]))
+
+def nw(steps):
+  S={'h':{'1':[100,90,1000]}};out=[]
+  for day,price in steps:
+    D=[] if price is None else [dict(i='1',b=0,p=price)]
+    c.newly(D,['h'],S,day);out.append(D[0].get('N') if D else None)
+  return out
+def nw2(steps):
+  S={'_new':{}};out=[]
+  for day,price in steps:
+    D=[] if price is None else [dict(i='1',b=0,p=price)]
+    c.newly(D,['h'],S,day);out.append(D[0].get('N') if D else None)
+  return out
+ok('new: counts days, ends after a week',nw2([(100,1000),(101,1000),(106,1000),(107,1000)])==[0,1,6,None])
+ok('new: a real price fall is news, a small one is not',nw2([(100,1000),(110,950),(111,900),(112,900)])==[0,None,0,1])
+ok('new: gone and back within a month is not new',nw2([(100,1000),(101,None),(120,1000)])==[0,None,None])
+ok('new: what was there from the start is not new',nw([(100,1000)])==[None])

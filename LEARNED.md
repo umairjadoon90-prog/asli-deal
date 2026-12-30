@@ -29,3 +29,6 @@ Read this before changing which deals are shown. Add a dated line whenever somet
 Sharrys and Barcode Garments (mostly plain prints), Clad Forte (very small), Export Club, Qurat Clothing, The Watches Inc, PakWatchCollector and The Luxury Leather (no public price list), Khaadi, Sapphire, Czone, Paklap, HomeShopping (cannot be read).
 Tested on 2026-12-25 from another AI's list: Dalazak Imports and Wolveyes (ordinary prices); iwatches.pk, watchstation.pk, brandsjustpriceless.com (did not answer); ZAH Computers, AllMyTech, SW Computers, Refurbed.pk, Factory Outlet Shoes (no readable price list). OLX and Facebook are left out: private sellers, many fakes, nothing to check them against.
 Also tested on 2026-12-25: Power House Express (mostly electrical parts, ordinary prices), Fonepro and Rafiq Sons (no readable price list). No official online shop of Clarks or Anker for Pakistan was found.
+
+## New deals (30 December 2026)
+The check runs about eight times a day, yet the owner felt nothing new came: "new" was shown only on the first visit after a deal came. Now each deal keeps the day it came (`_new` in state.json), and "New" in the app lists a week of new top picks. In two days about 350 new deals came, but only 8 were top picks, so a shorter window would look empty.

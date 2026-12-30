@@ -234,6 +234,23 @@ def without(items,gone):
   items=[x for x in items if x['k'] not in gone];habit=judge(items);quality.picks(items,shops.known)
   return items,habit
 
+def newly(D,hosts,state,today):
+  """Marks each deal with N, the days since it came on our list. One that falls another 8% or more counts as new again.
+  Goods that leave and return within 30 days are not new. The first run goes by when the shop itself first showed them."""
+  first='_new' not in state;N=state.setdefault('_new',{})
+  for x in D:
+    old=N.get(x['i'])
+    if old: day=today if x['p']<=old[2]*.92 else old[0]
+    elif first:
+      mem=state.get(hosts[x['b']],{});m=mem.get(x['i']);began=min((v[1] for v in mem.values()),default=today)
+      day=max(m[1],m[-2] if x.get('d') and len(m)>3 else 0) if m else 0
+      if day<=began: day=today-30
+    else: day=today
+    N[x['i']]=[day,today,x['p'] if day==today or not old else old[2]]
+    if today-day<=6: x['N']=today-day
+    else: x.pop('N',None)
+  for k in [k for k,v in N.items() if today-v[1]>30]: del N[k]
+
 GROUPS={'men':'Men','women':'Women','kids':'Kids','tech':'Gadgets'}
 def tell(items,state,status):
   """Phone alerts through ntfy.sh, only when the NTFY_TOPIC secret is set. Each group has its own channel: <topic>-men, -women, -kids, -gadgets.
@@ -325,6 +342,7 @@ def main():
             if 'k' in x: x['k']=[x['k'][0],hs.index(ph[x['k'][1]]),*x['k'][2:]]
             D.append(x)
     D.sort(key=lambda x:-x['s'])
+  newly(D,hs,state,TODAY)
   first=min((v[1] for h,m in state.items() if h[0]!='_' for v in m.values()),default=TODAY)
   json.dump(dict(at=int(time.time()),since=first,total=sum(b.get('n') or 0 for b in status.values()),onsale=round(sum((b.get('n') or 0)*(b.get('share') or 0) for b in status.values())),brands=[dict(host=h,**status[h]) if 'name' in status[h] else dict(host=h,name=BRANDS[h][0],**status[h]) for h in hs],deals=D),open(out_f,'w'),ensure_ascii=False,separators=(',',':'))
   json.dump(state,open(state_f,'w'),separators=(',',':'))
